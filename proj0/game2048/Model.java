@@ -136,8 +136,19 @@ public class Model extends Observable {
     /** Returns true if at least one space on the Board is empty.
      *  Empty spaces are stored as null.
      */
+
     public static boolean emptySpaceExists(Board b) {
         // TODO: Fill in this function.
+        // System.out.println(b.tile(0,0));
+        //int maxvoid = this.MAX_PIECE;
+        for (int c = 0; c < b.size(); c++) {
+            for (int r = 0; r < b.size(); r++) {
+                if (b.tile(c, r) == null) {
+                    return true;
+                }
+            }
+        }
+
         return false;
     }
 
@@ -148,7 +159,18 @@ public class Model extends Observable {
      */
     public static boolean maxTileExists(Board b) {
         // TODO: Fill in this function.
+
+        for (int c = 0; c < b.size(); c++) {
+            for (int r = 0; r < b.size(); r++) {
+                int x = b.tile(c, r).value();
+                if (x == MAX_PIECE) {
+                    return true;
+                }
+            }
+        }
+
         return false;
+
     }
 
     /**
