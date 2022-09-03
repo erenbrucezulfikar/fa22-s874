@@ -5,7 +5,7 @@ import java.util.Observable;
 
 
 /** The state of a game of 2048.
- *  @author TODO: YOUR NAME HERE
+ *  @author Eren Bruce Zulfikar
  */
 public class Model extends Observable {
     /** Current contents of the board. */
@@ -116,8 +116,39 @@ public class Model extends Observable {
      *    and the trailing tile does not.
      */
     public void tilt(Side side) {
-        // TODO: Fill in this function.
 
+        // TODO: Fill in this function.
+        _board.setViewingPerspective(side);
+        boolean merged;
+        for (int c = _board.size() - 1; c >= 0; c -= 1) {
+            merged = false;
+            if (_board.tile(c, 0) != null && _board.tile(c, 1) != null && _board.tile(c, 2) != null && _board.tile(c, 3) != null){
+                if (_board.tile(c, 0).value() == _board.tile(c,1).value() && _board.tile(c, 1).value() == _board.tile(c,2).value() && _board.tile(c, 2).value() == _board.tile(c,3).value()) {
+                    _board.move(c, 3, _board.tile(c, 2));
+                    _board.move(c, 2, _board.tile(c, 1));
+                    _board.move(c, 2, _board.tile(c, 0));
+                    _score += _board.tile(c, 3).value() + _board.tile(c, 2).value();
+                    continue;
+                }
+            }
+
+            for (int r = 2; r >= 0; r -= 1) {
+                if (_board.tile(c, r) == null) {
+                    continue;
+                }
+                for (int position = r; position <= 2; position++) {
+                    if (_board.tile(c, position + 1) == null) { //move up by 1
+                        _board.move(c, position + 1, _board.tile(c, position));
+                    }
+                    else if (_board.tile(c, position + 1).value() == _board.tile(c, position).value() && !merged){ //merge case
+                        _board.move(c, position + 1, _board.tile(c, position));
+                        merged = true;
+                        _score += _board.tile(c, position + 1).value();
+                    }
+                }
+            }
+        }
+        _board.setViewingPerspective(Side.NORTH);
         checkGameOver();
     }
 
@@ -158,12 +189,11 @@ public class Model extends Observable {
      * given a Tile object t, we get its value with t.value().
      */
     public static boolean maxTileExists(Board b) {
-        // TODO: Fill in this function.
+        // *TODO: Fill in this function.
 
         for (int c = 0; c < b.size(); c++) {
             for (int r = 0; r < b.size(); r++) {
-                int x = b.tile(c, r).value();
-                if (x == MAX_PIECE) {
+                if (b.tile(c,r) != null && b.tile(c, r).value() == MAX_PIECE) {
                     return true;
                 }
             }
@@ -181,6 +211,23 @@ public class Model extends Observable {
      */
     public static boolean atLeastOneMoveExists(Board b) {
         // TODO: Fill in this function.
+        if (emptySpaceExists(b)) {
+            return true;
+        }
+        for (int c = 0; c < b.size() - 1; c++) {
+            for (int r = 0; r < b.size() ; r++) {
+                if (b.tile(c, r).value() == b.tile((c + 1), r).value()) {
+                    return true;
+                }
+                }
+            }
+        for (int c = 0; c < b.size(); c++) {
+            for (int r = 0; r < b.size() - 1; r++) {
+                if (b.tile(c, r).value() == b.tile(c, (r + 1)).value()) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
