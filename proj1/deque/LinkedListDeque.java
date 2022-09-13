@@ -4,18 +4,20 @@ public class LinkedListDeque<T> {
 
     //nested IntNode class
     private class IntNode {
-        public T item;
-        public IntNode next;
-        public IntNode prev;
+        private T item;
+        private IntNode next;
+        private IntNode prev;
+
         public IntNode(T itemT, IntNode nextNode, IntNode prevNode) {
             item = itemT;
             next = nextNode;
             prev = prevNode;
         }
     }
+
     // class instance variables
     private IntNode sentinel;
-    public int size;
+    private int size;
 
     public LinkedListDeque() {
         sentinel = new IntNode(null, null, null);
@@ -24,28 +26,34 @@ public class LinkedListDeque<T> {
         size = 0;
 
     }
+
     // class methods
     public void addFirst(T item) {
-        sentinel.next = new IntNode(item, sentinel.next.next, sentinel);
+        sentinel.next = new IntNode(item, sentinel.next, sentinel);
+        sentinel.next.next.prev = sentinel.next;
         size += 1;
 
     }
+
     public void addLast(T item) {
         sentinel.prev = new IntNode(item, sentinel, sentinel.prev);
         sentinel.prev.prev.next = sentinel.prev;
         size = size + 1;
-        }
+    }
+
     public boolean isEmpty() {
         if (sentinel.next == sentinel && sentinel.prev == sentinel) {
             return true;
         } else {
-                return false;
-            }
+            return false;
+        }
     }
-    public int size(){
+
+    public int size() {
         return size;
     }
-    public void printDeque(){
+
+    public void printDeque() {
         IntNode copy = sentinel.next;
         while (copy.item != null) {
             System.out.print(copy.item);
@@ -53,8 +61,9 @@ public class LinkedListDeque<T> {
         }
         System.out.println("");
     }
-    public T removeFirst(){
-        if (isEmpty() == true){
+
+    public T removeFirst() {
+        if (isEmpty()) {
             return null;
         }
         IntNode copy = sentinel.next;
@@ -63,46 +72,38 @@ public class LinkedListDeque<T> {
         size = size - 1;
         return copy.item;
     }
-    public T removeLast(){
-       if (isEmpty() == true){
-           return null;
-       }
-       T last = sentinel.prev.item;
-       sentinel.prev = sentinel.prev.prev;
-       sentinel.prev.next = sentinel;
-       size = size - 1;
-       return last;
-    }
-   public T get(int index) {
-       IntNode copy = sentinel.next;
-       for (int i = 0; i <= index; i++) {
-           if (i == index) {
-               return copy.item;
-           }
-           copy = copy.next;
-       }
-       return null;
-   }
 
-   public T getRecursive(int index){
+    public T removeLast() {
+        if (isEmpty()) {
+            return null;
+        }
+        T last = sentinel.prev.item;
+        sentinel.prev = sentinel.prev.prev;
+        sentinel.prev.next = sentinel;
+        size = size - 1;
+        return last;
+    }
+
+    public T get(int index) {
+        IntNode copy = sentinel.next;
+        for (int i = 0; i <= index; i++) {
+            if (i == index) {
+                return copy.item;
+            }
+            copy = copy.next;
+        }
+        return null;
+    }
+
+    public T getRecursive(int index) {
         IntNode copy = sentinel.next;
         if (index == 0) {
             return sentinel.next.item;
-        }else{
+        } else {
             copy = copy.next;
-            return getRecursive( index-1);
+            return getRecursive(index - 1);
         }
-   }
-
-
-
-
-
-
-
-
-
-
+    }
 
 
 }
