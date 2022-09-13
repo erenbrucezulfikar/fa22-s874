@@ -90,16 +90,18 @@ public class LinkedListDeque<T> {
         }
         return null;
     }
-    private T recursionHelp(IntNode Link, int i){
-        if (i == 0){
+
+    private T recursionHelp(IntNode Link, int i) {
+        if (i == 0) {
             return Link.item;
         }
-        return recursionHelp(Link.next, i-1);
+        return recursionHelp(Link.next, i - 1);
     }
+
     public T getRecursive(int index) {
-        if (index > size){
+        if (index > size) {
             return null;
-        }else{
+        } else {
             return recursionHelp(sentinel.next, index);
         }
     }
