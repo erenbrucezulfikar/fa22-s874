@@ -91,11 +91,11 @@ public class LinkedListDeque<T> {
         return null;
     }
 
-    private T recursionHelp(IntNode Link, int i) {
+    private T recursionHelp(IntNode lnk, int i) {
         if (i == 0) {
-            return Link.item;
+            return lnk.item;
         }
-        return recursionHelp(Link.next, i - 1);
+        return recursionHelp(lnk.next, i - 1);
     }
 
     public T getRecursive(int index) {
