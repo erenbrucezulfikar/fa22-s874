@@ -42,11 +42,7 @@ public class LinkedListDeque<T> {
     }
 
     public boolean isEmpty() {
-        if (sentinel.next == sentinel && sentinel.prev == sentinel) {
-            return true;
-        } else {
-            return false;
-        }
+        return sentinel.next == sentinel && sentinel.prev == sentinel;
     }
 
     public int size() {
@@ -94,14 +90,17 @@ public class LinkedListDeque<T> {
         }
         return null;
     }
-
+    private T recursionHelp(IntNode Link, int i){
+        if (i == 0){
+            return Link.item;
+        }
+        return recursionHelp(Link.next, i-1);
+    }
     public T getRecursive(int index) {
-        IntNode copy = sentinel.next;
-        if (index == 0) {
-            return sentinel.next.item;
-        } else {
-            copy = copy.next;
-            return getRecursive(index - 1);
+        if (index > size){
+            return null;
+        }else{
+            return recursionHelp(sentinel.next, index);
         }
     }
 
