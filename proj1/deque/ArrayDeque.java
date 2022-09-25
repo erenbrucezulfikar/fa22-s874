@@ -49,8 +49,8 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     public void addFirst (T item) {
         if (size == ArrDeq.length){
             resizeUp(first);
-            first = 0;
-            last = ArrDeq.length / 2;
+            first = ArrDeq.length - 1;
+            last = ArrDeq.length / 2 - 1;
         }
         else if (!isEmpty()){
             first = ((((first - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);

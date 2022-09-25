@@ -40,8 +40,20 @@ public class ArrayDesqueTest {
         for(int i = 0; i < 8; i ++) {
             arr.addLast(i);
         }
+        for(int i = 0; i < 8; i ++) {
+            arr.addFirst(i);
+        }
         arr.removeLast();
         arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeFirst();
         arr.removeLast();
     }
     public void addFirstIsEmptyTest() {
