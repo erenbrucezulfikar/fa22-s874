@@ -25,9 +25,6 @@ public class ArrayDesqueTest {
         copy.removeLast();
 
 
-
-
-
         copy.addLast(copy.get(0));
         copy.addLast(copy.get(1));
         copy.addLast(copy.get(2));
@@ -96,11 +93,8 @@ public class ArrayDesqueTest {
     @Test
     public void resizeTest3() {
         ArrayDeque<Integer> ad = new ArrayDeque<>();
-        for (int i = 1; i < 10; i++) {
+        for (int i = 0; i < 20; i++) {
             ad.addLast(i);
-        }
-        for (int i = 10; i < 20; i++) {
-            ad.addFirst(i);
         }
         System.out.print(ad);
         ad.removeLast();
@@ -111,14 +105,96 @@ public class ArrayDesqueTest {
         ad.removeLast();
         ad.removeLast();
         ad.removeLast();
-        ad.removeLast();
-        ad.removeFirst();
-        ad.removeFirst();
-        ad.removeFirst();
-        ad.removeFirst();
-        ad.removeFirst();
 
 
         System.out.print(ad);
     }
+
+    @Test
+    public void resizeTest4() {
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        for (int i = 1; i < 10; i++) {
+            ad.addLast(i);
+        }
+        for (int j = 0; j < 8; j++) {
+            ad.removeLast();
+        }
+        System.out.print(ad);
+    }
+
+    @Test
+    public void testAddLast() {
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        ad.addLast(1);
+        ad.addLast(2);
+        ad.addLast(3);
+        ad.addLast(4);
+        ad.addLast(5);
+        ad.addLast(6);
+        ad.addLast(7);
+        ad.addLast(8);
+        ad.addLast(8);
+        ad.addLast(7);
+        ad.addLast(6);
+        ad.addLast(5);
+        ad.addLast(4);
+        ad.addLast(3);
+        ad.addLast(2);
+        ad.addLast(1);
+        System.out.print(ad);
+    }
+    @Test
+    public void testAddFirst() {
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        ad.addFirst(1);
+        ad.addFirst(2);
+        ad.addFirst(3);
+        ad.addFirst(4);
+        ad.addFirst(5);
+        ad.addFirst(6);
+        ad.addFirst(7);
+        ad.addFirst(8); //fill up first array
+        ad.addFirst(8); //resize() operation
+        ad.addFirst(7);
+        ad.addFirst(6);
+        ad.addFirst(5);
+        ad.addFirst(4);
+        ad.addFirst(3);
+        ad.addFirst(2);
+        ad.addFirst(1);
+        System.out.print(ad);
+        assertTrue(ad.size() == 17);
+    }
+    @Test
+    public void testRemoveFirst() {
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        for (int i = 1; i < 20; i++) {
+            ad.addLast(i);
+        }
+        System.out.print(ad);
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        System.out.print(ad);
+        assertEquals(ad.size(), 3);
+
+    }
 }
+
+
