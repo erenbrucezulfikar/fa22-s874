@@ -128,7 +128,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     public void printDeque(){
         T[] copy = (T[]) new Object[ArrDeq.length];
-        for (int i = nextFirst + 1; i < nextLast; i++){
+        for (int i = first + 1; i < last; i++){
             copy[i] = ArrDeq[i];
         }
         System.out.print(copy);
@@ -140,7 +140,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             last = 0;
             return null;
         }
-        if (ArrDeq.length >= 16 && (size <= ArrDeq.length * 0.25)){
+        if (ArrDeq.length > 16 && (size <= ArrDeq.length * 0.25)){
             resizeDown();
         }
         T value = ArrDeq[first];
@@ -189,6 +189,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         if (ArrDeq.length > 16 && (size < ArrDeq.length * 0.25)){
             resizeDown();
         }
+
         T value = ArrDeq[last];
         ArrDeq[last] = null;
         size--;
