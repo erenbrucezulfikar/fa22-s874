@@ -30,18 +30,29 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     private int nextLast;
     private int size;
 
+    private boolean addedFirst;
+    private boolean addedLast;
+
     // constructor
     public ArrayDeque(){
         ArrDeq = (T[]) new Object [8];
         nextFirst = 0;
         nextLast = 0;
         size = 0;
+        addedFirst = false;
+        addedLast = false;
     }
     public void addFirst (T item) {
+        addedLast = true;
         if (size == ArrDeq.length) {
             resizeUp((nextFirst + 1) % ArrDeq.length);
             nextLast = size;
             nextFirst = ArrDeq.length - 1;
+        }
+        if(nextFirst == 0 && ArrDeq[0] != null){
+            ArrDeq[ArrDeq.length - 1] = item;
+            size++;
+            return;
         }
         ArrDeq[nextFirst] = item;
         size++;
@@ -74,6 +85,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     }
 
     public void addLast (T item) {
+        addedLast = true;
         if (size == ArrDeq.length) {
             resizeUp(nextLast);
             nextLast = size;
@@ -97,13 +109,12 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     public T removeFirst() {
         if (!isEmpty()) {
-            if (nextFirst == 0 && ArrDeq[0] != null){
+            /*if (!addedFirst){
                 T val = ArrDeq[0];
                 ArrDeq[0] = null;
                 size--;
                 return val;
-
-            }
+            }*/
             int index = nextFirst + 1;
             if (index == ArrDeq.length) {
                 index = 0;
@@ -126,12 +137,12 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             T last;
             int index = nextLast - 1;
             if (nextLast == 0) {
-                if (ArrDeq[0] != null) {
+                /*if (!addedLast) {
                     T val = ArrDeq[0];
                     ArrDeq[0] = null;
                     size--;
                     return val;
-                }
+                }*/
                 index = ArrDeq.length - 1;
             }
             last = ArrDeq[index];

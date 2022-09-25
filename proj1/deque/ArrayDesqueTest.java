@@ -8,7 +8,10 @@ public class ArrayDesqueTest {
     @Test
     public void test(){
         ArrayDeque<Integer> arr = new ArrayDeque<>();
-        arr.addFirst(0);
+        arr.addLast(0);
+        arr.addFirst(1);
+        arr.addFirst(2);
+        arr.removeFirst() ;
         arr.removeLast();
     }
     public void addFirstIsEmptyTest() {
