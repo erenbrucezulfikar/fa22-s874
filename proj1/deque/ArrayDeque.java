@@ -1,20 +1,20 @@
 package deque;
+import java.util.Iterator;
 
-public class ArrayDeque<T> implements Deque<T> {
-    public interface Iterator<T> {
-        boolean hasNext();
-        T next();
-    }
+public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
+
     public Iterator<T> iterator() {
         return new ArraySetIterator();
     }
     private class ArraySetIterator implements Iterator<T>{
         private int wizPos;
         public ArraySetIterator(){
+
             wizPos = 0;
         }
 
         public boolean hasNext() {
+
             return wizPos < size;
         }
         public T next() {
@@ -133,12 +133,7 @@ public class ArrayDeque<T> implements Deque<T> {
         return null;
     }
    public T get(int index) {
-       if (index < 0 || index >= size) {
-           return null;
-       }
-       if (nextLast == 0) {
            return ArrDeq[((nextFirst) + index) % ArrDeq.length];
        }
-       return ArrDeq[((nextFirst) + index) % ArrDeq.length];
-   }
+
 }

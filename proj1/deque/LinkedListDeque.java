@@ -1,14 +1,10 @@
 package deque;
+import java.util.Iterator;
 
-public class LinkedListDeque<T> implements Deque<T> {
+public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
 
-    public interface Iterator<T> {
-        boolean hasNext();
-
-        T next();
-    }
     public Iterator<T> iterator(){
-        return new ArraySetIterator();
+        return new LinkedListDeque.ArraySetIterator();
     }
 
     private class ArraySetIterator implements Iterator<T> {
