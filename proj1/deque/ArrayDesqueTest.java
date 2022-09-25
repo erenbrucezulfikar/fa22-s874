@@ -212,6 +212,34 @@ public class ArrayDesqueTest {
     }
 
     @Test
+    public void getTest() {
+        ArrayDeque<Integer> ArrayDeque = new ArrayDeque<>();
+
+        ArrayDeque.addLast(0);
+        ArrayDeque.get(0);
+        ArrayDeque.removeFirst();
+        ArrayDeque.addFirst(3);
+        ArrayDeque.removeFirst();
+        ArrayDeque.addFirst(5);
+        ArrayDeque.addFirst(6);
+        ArrayDeque.addFirst(7);
+        ArrayDeque.get(0);
+        ArrayDeque.addFirst(9);
+        ArrayDeque.addFirst(10);
+        ArrayDeque.addFirst(11);
+        ArrayDeque.removeLast();
+        ArrayDeque.addFirst(13);
+        ArrayDeque.addFirst(14);
+        ArrayDeque.removeFirst();
+        ArrayDeque.get(3);
+        ArrayDeque.addLast(17);
+        ArrayDeque.addLast(18);
+        ArrayDeque.addLast(19);
+        ArrayDeque.addLast(20);
+        ArrayDeque.removeLast();
+        ArrayDeque.removeFirst();
+    }
+    @Test
     public void testAddLast() {
         ArrayDeque<Integer> ad = new ArrayDeque<>();
         ad.addLast(1);
