@@ -1,6 +1,34 @@
 package deque;
 
-public class LinkedListDeque<T> {
+public class LinkedListDeque<T> implements Deque<T> {
+
+    public interface Iterator<T> {
+        boolean hasNext();
+
+        T next();
+    }
+    public Iterator<T> iterator(){
+        return (Iterator<T>) new ArraySetIterator();
+    }
+
+    private class ArraySetIterator implements ArrayDeque.Iterator<T> {
+        private int wizPos;
+
+        public ArraySetIterator() {
+            wizPos = 0;
+        }
+
+        public boolean hasNext() {
+            return wizPos < size;
+        }
+
+        public T next() {
+            T returnItem = get(wizPos);
+            wizPos += 1;
+            return returnItem;
+
+        }
+    }
 
     //nested IntNode class
     private class IntNode {
@@ -28,6 +56,7 @@ public class LinkedListDeque<T> {
     }
 
     // class methods
+
     public void addFirst(T item) {
         sentinel.next = new IntNode(item, sentinel.next, sentinel);
         sentinel.next.next.prev = sentinel.next;
@@ -35,14 +64,11 @@ public class LinkedListDeque<T> {
 
     }
 
+
     public void addLast(T item) {
         sentinel.prev = new IntNode(item, sentinel, sentinel.prev);
         sentinel.prev.prev.next = sentinel.prev;
         size = size + 1;
-    }
-
-    public boolean isEmpty() {
-        return sentinel.next == sentinel && sentinel.prev == sentinel;
     }
 
     public int size() {
@@ -105,9 +131,10 @@ public class LinkedListDeque<T> {
             return recursionHelp(sentinel.next, index);
         }
     }
-
-
 }
+
+
+
 
 
 

@@ -1,6 +1,29 @@
 package deque;
 
-public class ArrayDeque<T> {
+public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
+    public interface Iterator<T> {
+        boolean hasNext();
+        T next();
+    }
+    public java.util.Iterator<T> iterator() {
+        return (java.util.Iterator<T>) new ArraySetIterator();
+    }
+    private class ArraySetIterator implements Iterator<T>{
+        private int wizPos;
+        public ArraySetIterator(){
+            wizPos = 0;
+        }
+
+        public boolean hasNext() {
+            return wizPos < size;
+        }
+        public T next() {
+            T returnItem = ArrDeq[wizPos];
+            wizPos += 1;
+            return returnItem;
+
+        }
+    }
     // class variables
     private T[] ArrDeq;
     private int nextFirst;
@@ -14,7 +37,6 @@ public class ArrayDeque<T> {
         nextLast = 0;
         size = 0;
     }
-
     public void addFirst (T item) {
         if (size == ArrDeq.length) {
             resizeUp((nextFirst + 1) % ArrDeq.length);
@@ -60,13 +82,6 @@ public class ArrayDeque<T> {
         size++;
         nextLast = (nextLast + 1) % ArrDeq.length;
     }
-    public boolean isEmpty(){
-        if (size == 0) {
-            return true;
-        }else{
-            return false;
-        }
-    }
     public int size(){
 
         return size;
@@ -79,6 +94,7 @@ public class ArrayDeque<T> {
         }
         System.out.print(copy);
     }
+
     public T removeFirst() {
 
         T first = ArrDeq[nextFirst];
@@ -109,34 +125,12 @@ public class ArrayDeque<T> {
         if (nextLast == 0) {
             index = ArrDeq.length - 1;
         }
-        //if (size - 1 < ArrDeq.length * 0.25){
-           // resizeDown();
-       // }
         last = ArrDeq[index];
         ArrDeq[index] = null;
         nextLast -= 1;
         return last;
 
-
-        /*if (last != null) {
-            ArrDeq[nextLast] = null;
-            size -= 1;
-            if (nextLast == 0) {
-                nextFirst = 0;
-            } else {
-                nextFirst++;
-            }
-            if (size == 0) {
-                nextFirst = 0;
-                nextLast = 0;
-            }
-            if (size < ArrDeq.length * 0.25) {
-                resizeDown();
-            }
-        }*/
-        //return last;
     }
-
    public T get(int index) {
        if (index < 0 || index >= size) {
            return null;
