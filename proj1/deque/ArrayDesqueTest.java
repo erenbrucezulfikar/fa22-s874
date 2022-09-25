@@ -6,6 +6,12 @@ import static org.junit.Assert.*;
 
 public class ArrayDesqueTest {
     @Test
+    public void test(){
+        ArrayDeque<Integer> arr = new ArrayDeque<>();
+        arr.addFirst(0);
+        arr.addFirst(1);
+        arr.removeFirst();
+    }
     public void addFirstIsEmptyTest() {
         ArrayDeque<Integer> copy = new ArrayDeque<>();
         assertTrue(copy.isEmpty());
