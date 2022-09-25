@@ -9,8 +9,7 @@ public class ArrayDesqueTest {
     public void test(){
         ArrayDeque<Integer> arr = new ArrayDeque<>();
         arr.addFirst(0);
-        arr.addFirst(1);
-        arr.removeFirst();
+        arr.removeLast();
     }
     public void addFirstIsEmptyTest() {
         ArrayDeque<Integer> copy = new ArrayDeque<>();
