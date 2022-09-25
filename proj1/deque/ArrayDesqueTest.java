@@ -38,10 +38,10 @@ public class ArrayDesqueTest {
     public void test26() {
         ArrayDeque<Integer> arr = new ArrayDeque<>();
         for(int i = 0; i < 8; i ++) {
-            arr.addLast(i);
+            arr.addFirst(i);
         }
         for(int i = 0; i < 8; i ++) {
-            arr.addFirst(i);
+            arr.addLast(i);
         }
         arr.removeLast();
         arr.removeLast();
