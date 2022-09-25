@@ -50,6 +50,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         if (size == ArrDeq.length){
             resizeUp(first);
             first = 0;
+            last = ArrDeq.length / 2;
         }
         else if (!isEmpty()){
             first = ((((first - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
@@ -100,6 +101,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     public void addLast (T item) {
         if (size == ArrDeq.length){
             resizeUp(last + 1);
+            first = 0;
             last = ArrDeq.length / 2;
         }
         else if (!isEmpty()){
