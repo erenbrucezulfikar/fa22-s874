@@ -30,8 +30,8 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     private int nextLast;
     private int size;
 
-    private boolean addedFirst;
     private boolean addedLast;
+    private boolean addedFirst;
 
     // constructor
     public ArrayDeque(){
@@ -43,21 +43,19 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         addedLast = false;
     }
     public void addFirst (T item) {
-        addedLast = true;
+        //addedFirst = true;
         if (size == ArrDeq.length) {
             resizeUp((nextFirst + 1) % ArrDeq.length);
             nextLast = size;
             nextFirst = ArrDeq.length - 1;
         }
-        if(nextFirst == 0 && ArrDeq[0] != null){
-            ArrDeq[ArrDeq.length - 1] = item;
-            size++;
-            return;
+        if (nextLast == nextFirst){
+            nextLast = (nextLast + 1) % ArrDeq.length;
         }
         ArrDeq[nextFirst] = item;
         size++;
         nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
-        }
+    }
 
     private void resizeUp(int buffer){
         T[] copy = (T[]) new Object[ArrDeq.length * 2];
@@ -85,10 +83,12 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     }
 
     public void addLast (T item) {
-        addedLast = true;
         if (size == ArrDeq.length) {
             resizeUp(nextLast);
             nextLast = size;
+        }
+        if (nextLast == nextFirst){
+            nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
         }
         ArrDeq[nextLast] = item;
         size++;
@@ -109,12 +109,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     public T removeFirst() {
         if (!isEmpty()) {
-            /*if (!addedFirst){
-                T val = ArrDeq[0];
-                ArrDeq[0] = null;
-                size--;
-                return val;
-            }*/
+
             int index = nextFirst + 1;
             if (index == ArrDeq.length) {
                 index = 0;
@@ -137,12 +132,6 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             T last;
             int index = nextLast - 1;
             if (nextLast == 0) {
-                /*if (!addedLast) {
-                    T val = ArrDeq[0];
-                    ArrDeq[0] = null;
-                    size--;
-                    return val;
-                }*/
                 index = ArrDeq.length - 1;
             }
             last = ArrDeq[index];
@@ -155,10 +144,8 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         nextFirst = 0;
         return null;
     }
-   public T get(int index) {
-           return ArrDeq[((nextFirst) + index) % ArrDeq.length];
+    public T get(int index) {
+        return ArrDeq[((nextFirst) + index) % ArrDeq.length];
     }
-
-
 
 }
