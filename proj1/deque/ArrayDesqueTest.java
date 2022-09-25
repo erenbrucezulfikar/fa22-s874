@@ -263,24 +263,91 @@ public class ArrayDesqueTest {
     @Test
     public void testAddFirst() {
         ArrayDeque<Integer> ad = new ArrayDeque<>();
-        ad.addFirst(1);
-        ad.addFirst(2);
-        ad.addFirst(3);
-        ad.addFirst(4);
-        ad.addFirst(5);
-        ad.addFirst(6);
-        ad.addFirst(7);
-        ad.addFirst(8); //fill up first array
-        ad.addFirst(8); //resize() operation
-        ad.addFirst(7);
-        ad.addFirst(6);
-        ad.addFirst(5);
-        ad.addFirst(4);
-        ad.addFirst(3);
-        ad.addFirst(2);
-        ad.addFirst(1);
-        System.out.print(ad);
-        assertTrue(ad.size() == 17);
+        //ad.addLast(1);
+        ad.addLast(1);
+        ad.removeFirst();
+        ad.isEmpty();
+        ad.addLast(2);
+        ad.addLast(3);
+        ad.addLast(4);
+        ad.addLast(5);
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.addLast(2);
+        ad.addLast(3);
+        ad.addLast(4);
+        ad.addLast(5);
+        ad.addLast(2);
+        ad.addLast(3);
+        ad.addLast(4);
+        ad.addLast(5);
+        ad.addLast(2);
+        ad.addLast(3);
+        ad.addLast(4);
+        ad.addLast(5);
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.isEmpty();
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.addLast(6);
+        ad.addLast(7);
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.addLast(8);
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.addLast(9);
+        ad.addLast(10);
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.addLast(11);
+        ad.isEmpty();
+        ad.addLast(12);
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.addLast(13);
+        ad.isEmpty();
+        ad.addLast(14);
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.isEmpty();
+        ad.removeFirst();
+        ad.addLast(16);
+        ad.isEmpty();
+        ad.addLast(17);
+        ad.isEmpty();
+        ad.removeFirst();
+
+
+
+
+
+
+
+        ad.removeFirst();
     }
     @Test
     public void testRemoveFirst() {

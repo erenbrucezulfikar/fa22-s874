@@ -93,16 +93,16 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             }*/
         }
         first = 0;
-        last = size - 1;
+        last = ArrDeq.length / 2;
         ArrDeq = copy;
     }
 
     public void addLast (T item) {
         if (size == ArrDeq.length){
             resizeUp(last + 1);
-            last = size;
+            last = ArrDeq.length / 2;
         }
-        if (!isEmpty()){
+        else if (!isEmpty()){
             last = (last + 1) % ArrDeq.length;
         }
         ArrDeq[last] = item;
@@ -138,7 +138,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             last = 0;
             return null;
         }
-        if (ArrDeq.length > 16 && (size <= ArrDeq.length * 0.25)){
+        if (ArrDeq.length >= 16 && (size <= ArrDeq.length * 0.25)){
             resizeDown();
         }
         T value = ArrDeq[first];
