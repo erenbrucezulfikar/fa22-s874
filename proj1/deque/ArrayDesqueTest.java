@@ -217,27 +217,26 @@ public class ArrayDesqueTest {
 
         ArrayDeque.addLast(0);
         ArrayDeque.get(0);
-        ArrayDeque.removeFirst();
-        ArrayDeque.addFirst(3);
-        ArrayDeque.removeFirst();
-        ArrayDeque.addFirst(5);
-        ArrayDeque.addFirst(6);
-        ArrayDeque.addFirst(7);
         ArrayDeque.get(0);
-        ArrayDeque.addFirst(9);
-        ArrayDeque.addFirst(10);
-        ArrayDeque.addFirst(11);
-        ArrayDeque.removeLast();
-        ArrayDeque.addFirst(13);
-        ArrayDeque.addFirst(14);
+        ArrayDeque.addLast(3);
         ArrayDeque.removeFirst();
-        ArrayDeque.get(3);
-        ArrayDeque.addLast(17);
-        ArrayDeque.addLast(18);
+        ArrayDeque.removeFirst();
+        ArrayDeque.addFirst(6);
+        ArrayDeque.removeFirst();
+        ArrayDeque.addLast(8);
+        ArrayDeque.removeLast();
+        ArrayDeque.addLast(10);
+        ArrayDeque.addLast(11);
+        ArrayDeque.addFirst(12);
+        ArrayDeque.addLast(13);
+        ArrayDeque.addLast(14);
+        ArrayDeque.addFirst(15);
+        ArrayDeque.addLast(16);
+        ArrayDeque.removeLast();
+        ArrayDeque.addFirst(18);
         ArrayDeque.addLast(19);
         ArrayDeque.addLast(20);
-        ArrayDeque.removeLast();
-        ArrayDeque.removeFirst();
+        ArrayDeque.get(4);
     }
     @Test
     public void testAddLast() {
