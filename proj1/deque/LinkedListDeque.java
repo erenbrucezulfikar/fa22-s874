@@ -8,10 +8,10 @@ public class LinkedListDeque<T> implements Deque<T> {
         T next();
     }
     public Iterator<T> iterator(){
-        return (Iterator<T>) new ArraySetIterator();
+        return new ArraySetIterator();
     }
 
-    private class ArraySetIterator implements ArrayDeque.Iterator<T> {
+    private class ArraySetIterator implements Iterator<T> {
         private int wizPos;
 
         public ArraySetIterator() {

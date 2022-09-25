@@ -1,12 +1,12 @@
 package deque;
 
-public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
+public class ArrayDeque<T> implements Deque<T> {
     public interface Iterator<T> {
         boolean hasNext();
         T next();
     }
-    public java.util.Iterator<T> iterator() {
-        return (java.util.Iterator<T>) new ArraySetIterator();
+    public Iterator<T> iterator() {
+        return new ArraySetIterator();
     }
     private class ArraySetIterator implements Iterator<T>{
         private int wizPos;
@@ -96,32 +96,41 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     }
 
     public T removeFirst() {
+        if (!isEmpty()) {
 
-        int index = nextFirst + 1;
-        if (index == ArrDeq.length) {
-            index = 0;
+            int index = nextFirst + 1;
+            if (index == ArrDeq.length) {
+                index = 0;
+            }
+            T first = ArrDeq[index];
+            ArrDeq[index] = null;
+            nextFirst = (nextFirst + 1) % ArrDeq.length;
+            size--;
+            return first;
         }
-        T first = ArrDeq[index];
-        ArrDeq[index] = null;
-        nextFirst  = (nextFirst + 1) % ArrDeq.length;
-        size--;
-        return first;
+        nextLast = 0;
+        nextFirst = 0;
+        return null;
     }
 
 
 
     public T removeLast(){
-        T last;
-        int index = nextLast - 1;
-        if (nextLast == 0) {
-            index = ArrDeq.length - 1;
+        if (!isEmpty()) {
+            T last;
+            int index = nextLast - 1;
+            if (nextLast == 0) {
+                index = ArrDeq.length - 1;
+            }
+            last = ArrDeq[index];
+            ArrDeq[index] = null;
+            nextLast = ((((nextLast - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
+            size--;
+            return last;
         }
-        last = ArrDeq[index];
-        ArrDeq[index] = null;
-        nextLast = ((((nextLast - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
-        size--;
-        return last;
-
+        nextLast = 0;
+        nextFirst = 0;
+        return null;
     }
    public T get(int index) {
        if (index < 0 || index >= size) {
