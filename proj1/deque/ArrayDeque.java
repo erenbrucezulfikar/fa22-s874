@@ -43,15 +43,15 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         addedLast = false;
     }
     public void addFirst (T item) {
-        //addedFirst = true;
         if (size == ArrDeq.length) {
             resizeUp((nextFirst + 1) % ArrDeq.length);
             nextLast = size;
             nextFirst = ArrDeq.length - 1;
         }
-        if (nextLast == nextFirst){
-            nextLast = (nextLast + 1) % ArrDeq.length;
+        if (addedLast && !addedFirst){
+            nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
         }
+        addedFirst = true;
         ArrDeq[nextFirst] = item;
         size++;
         nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
@@ -87,9 +87,10 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             resizeUp(nextLast);
             nextLast = size;
         }
-        if (nextLast == nextFirst){
-            nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
+        if (addedFirst && !addedLast){
+            nextLast = (nextLast + 1) % ArrDeq.length;
         }
+        addedLast = true;
         ArrDeq[nextLast] = item;
         size++;
         nextLast = (nextLast + 1) % ArrDeq.length;
@@ -109,7 +110,10 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     public T removeFirst() {
         if (!isEmpty()) {
-
+            if (ArrDeq[nextFirst] != null) {
+                nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
+                return removeFirst();
+            }
             int index = nextFirst + 1;
             if (index == ArrDeq.length) {
                 index = 0;
@@ -145,7 +149,10 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         return null;
     }
     public T get(int index) {
-        return ArrDeq[((nextFirst) + index) % ArrDeq.length];
+        if(!addedFirst) {
+            return ArrDeq[((nextFirst) + index) % ArrDeq.length];
+        }
+        return ArrDeq[((nextFirst + 1) + index) % ArrDeq.length];
     }
 
 }

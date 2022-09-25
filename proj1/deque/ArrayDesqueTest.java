@@ -5,14 +5,15 @@ import static org.junit.Assert.*;
 
 
 public class ArrayDesqueTest {
-    @Test
-    public void test(){
+
+
+   @Test
+    public void test1() {
         ArrayDeque<Integer> arr = new ArrayDeque<>();
-        arr.addFirst(0);
-        arr.addLast(1);
+        arr.addLast(0);
+        arr.removeLast();
         arr.addLast(2);
-        arr.removeLast() ;
-        arr.removeFirst();
+        Integer a = arr.get(0);
     }
     public void addFirstIsEmptyTest() {
         ArrayDeque<Integer> copy = new ArrayDeque<>();
@@ -81,39 +82,49 @@ public class ArrayDesqueTest {
     }
 
     @Test
-    public void resizeTest2() {
+    public void getLastThenFirst() {
         ArrayDeque<Integer> ad = new ArrayDeque<>();
-        for (int i = 1; i < 20; i++) {
+        ad.addLast(0);
+        ad.addFirst(1);
+        ad.addFirst(2);
+        ad.removeFirst();
+        ad.removeLast();
+    }
+
+    @Test
+    public void getFirstThenLast() {
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        ad.addFirst(0);
+        ad.addLast(1);
+        ad.addLast(2);
+        ad.removeLast();
+        ad.removeFirst();
+    }
+
+    @Test
+    public void addLastRemoveFirst() {
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        for (int i = 0; i < 10; i++) {
             ad.addLast(i);
         }
         System.out.print(ad);
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
+        ad.removeFirst();
+        ad.removeFirst();
+        ad.addLast(11);
 
         System.out.print(ad);
     }
 
     @Test
-    public void resizeTest3() {
+    public void addFirstRemoveLast() {
         ArrayDeque<Integer> ad = new ArrayDeque<>();
-        for (int i = 0; i < 20; i++) {
-            ad.addLast(i);
+        for (int i = 0; i < 10; i++) {
+            ad.addFirst(i);
         }
         System.out.print(ad);
         ad.removeLast();
         ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-        ad.removeLast();
-
+        ad.addFirst(11);
 
         System.out.print(ad);
     }
