@@ -17,18 +17,13 @@ public class ArrayDeque<T> {
 
     public void addFirst (T item) {
         if (size == ArrDeq.length) {
-            resizeUp();
-            int len = ArrDeq.length - 1;
-            nextFirst = len;
-            len -= 1;
+            resizeUpFirst();
+            nextFirst = ArrDeq.length - 1;
+            nextLast = size - 1;
             ArrDeq[nextFirst] = item;
+            //size += 1;
 
         }
-        if (nextFirst == 0) {
-            ArrDeq[nextFirst] = item;
-            nextFirst = ArrDeq.length - 1;
-            size += 1;
-        } else {
             if (nextFirst == ArrDeq.length - 1) {
                 int len = ArrDeq.length - 1;
                 len -= 1;
@@ -41,16 +36,25 @@ public class ArrayDeque<T> {
                 size += 1;
             }
         }
+
+    private void resizeUpFirst() {
+        T[] copy = (T[]) new Object[ArrDeq.length * 2];
+        System.arraycopy(ArrDeq, 0, copy, 0, size);
+        for (int i = 0; i < ArrDeq.length; i++) {
+            copy[i] = ArrDeq[(nextFirst + i + 1) % ArrDeq.length];
+        }
+        ArrDeq = copy;
+
     }
 
-    private void resizeUp() {
+    private void resizeUpLast() {
         T[] copy = (T[]) new Object[ArrDeq.length * 2];
-        System.arraycopy(ArrDeq, 0, copy, 0, ArrDeq.length);
-        nextFirst = ArrDeq.length - 1;
-        nextLast = size + 1;
+        System.arraycopy(ArrDeq, 0, copy, 0, size);
+        for (int i = 0; i < ArrDeq.length; i++) {
+            copy[i] = ArrDeq[(nextLast + i) % ArrDeq.length];
+        }
         ArrDeq = copy;
     }
-
     private void resizeDown(){
         T[] copy = (T[]) new Object[ArrDeq.length / 2];
         System.arraycopy(ArrDeq, 0, copy, (nextFirst + 1), ArrDeq.length);
@@ -62,8 +66,12 @@ public class ArrayDeque<T> {
     public void addLast (T item){
 
         if (size == ArrDeq.length){
-            resizeUp();
+            resizeUpLast();
             ArrDeq[size] = item;
+            size += 1;
+            nextLast += 1;
+            nextFirst = ArrDeq.length - 1;
+
         }else {
         if (nextLast == ArrDeq.length) {
             nextLast = 0;
@@ -100,16 +108,18 @@ public class ArrayDeque<T> {
         if (isEmpty()) {
             return null;
         }
-        T first = ArrDeq[nextFirst];
-        ArrDeq[nextFirst] = null;
-        if ((size - 1) < (ArrDeq.length * 0.25)) {
-            resizeDown();
+        if (size == ArrDeq.length){
+            nextFirst += 1;
         }
-
         if (nextFirst == ArrDeq.length - 1) {
             nextFirst = 0;
         } else {
             nextFirst += 1;
+        }
+        T first = ArrDeq[nextFirst];
+        ArrDeq[nextFirst] = null;
+        if ((size - 1) < (ArrDeq.length * 0.25)) {
+            resizeDown();
         }
         size -= 1;
         return first;
@@ -146,15 +156,7 @@ public class ArrayDeque<T> {
        }
        if (nextLast == 0) {
            return ArrDeq[((nextFirst) + index) % ArrDeq.length];
-       }else{
-           return ArrDeq[((nextFirst + 1) + index) % ArrDeq.length];
        }
-    }
-
-    //public boolean equals(Object o){
-     //   if ()
-
-   // }
-
-
+       return ArrDeq[((nextFirst) + index) % ArrDeq.length];
+   }
 }

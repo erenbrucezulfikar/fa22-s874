@@ -136,4 +136,13 @@ public class LinkedListDequeTest {
 
 
     }
+
+    @Test
+    public void FirstAddTest() {
+        LinkedListDeque<Integer> deck = new LinkedListDeque<>();
+        for (int i = 0; i < 5; i++) {
+            deck.addFirst(i);
+        }
+        System.out.print(deck.get(0));
+    }
 }
