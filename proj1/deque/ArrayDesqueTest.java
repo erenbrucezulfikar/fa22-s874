@@ -10,10 +10,37 @@ public class ArrayDesqueTest {
    @Test
     public void test1() {
         ArrayDeque<Integer> arr = new ArrayDeque<>();
-        arr.addFirst(0);
-        arr.get(0);
-        arr.addFirst(2);
-        Integer a = arr.removeLast();
+       arr.addLast(0);
+       arr.addLast(1);
+       arr.get(0);
+       arr.removeFirst();
+       arr.removeLast();
+       arr.addFirst(5);
+       arr.addFirst(6);
+       arr.addLast(7);
+       Integer a = arr.get(2);
+    }
+
+    @Test
+    public void test2() {
+        ArrayDeque<Integer> arr = new ArrayDeque<>();
+        for(int i = 0; i < 8; i ++) {
+            arr.addFirst(i);
+        }
+        arr.removeFirst();
+        arr.removeFirst();
+        arr.removeFirst();
+    }
+
+    @Test
+    public void test26() {
+        ArrayDeque<Integer> arr = new ArrayDeque<>();
+        for(int i = 0; i < 8; i ++) {
+            arr.addLast(i);
+        }
+        arr.removeLast();
+        arr.removeLast();
+        arr.removeLast();
     }
     public void addFirstIsEmptyTest() {
         ArrayDeque<Integer> copy = new ArrayDeque<>();

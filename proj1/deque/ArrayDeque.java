@@ -110,7 +110,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     public T removeFirst() {
         if (!isEmpty()) {
-            if (ArrDeq[nextFirst] != null) {
+            if (ArrDeq[nextFirst] != null && addedLast ) {
                 nextFirst = ((((nextFirst - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
             }
             int index = nextFirst + 1;
@@ -121,8 +121,15 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             ArrDeq[index] = null;
             nextFirst = (nextFirst + 1) % ArrDeq.length;
             size--;
+            if(size == 0) {
+                nextLast = 0;
+                nextFirst = 0;
+                addedLast = false;
+                addedFirst = false;
+            }
             return first;
         }
+
         nextLast = 0;
         nextFirst = 0;
         return null;
@@ -132,7 +139,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     public T removeLast(){
         if (!isEmpty()) {
-            if (ArrDeq[nextLast] != null) {
+            if (ArrDeq[nextLast] != null && addedFirst) {
                 nextLast = (nextLast + 1) % ArrDeq.length;
             }
             T last;
@@ -144,6 +151,12 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             ArrDeq[index] = null;
             nextLast = ((((nextLast - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
             size--;
+            if(size == 0) {
+                nextLast = 0;
+                nextFirst = 0;
+                addedLast = false;
+                addedFirst = false;
+            }
             return last;
         }
         nextLast = 0;
