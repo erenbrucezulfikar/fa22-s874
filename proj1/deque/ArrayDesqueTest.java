@@ -10,10 +10,10 @@ public class ArrayDesqueTest {
    @Test
     public void test1() {
         ArrayDeque<Integer> arr = new ArrayDeque<>();
-        arr.addLast(0);
-        arr.removeLast();
-        arr.addLast(2);
-        Integer a = arr.get(0);
+        arr.addFirst(0);
+        arr.get(0);
+        arr.addFirst(2);
+        Integer a = arr.removeLast();
     }
     public void addFirstIsEmptyTest() {
         ArrayDeque<Integer> copy = new ArrayDeque<>();
@@ -127,6 +127,21 @@ public class ArrayDesqueTest {
         ad.addFirst(11);
 
         System.out.print(ad);
+    }
+
+    @Test
+    public void testAFRL(){
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        ad.addFirst(0);
+        ad.addFirst(1);
+        ad.addFirst(2);
+        ad.isEmpty();
+        ad.addFirst(4);
+        ad.addFirst(5);
+        ad.addFirst(6);
+        ad.addFirst(7);
+        ad.addFirst(8);
+        ad.removeLast();
     }
 
     @Test
