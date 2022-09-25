@@ -94,7 +94,8 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             }*/
         }
         first = 0;
-        last = ArrDeq.length / 2;
+        //last = ArrDeq.length / 2;
+        last = copy.length / 2 - 1;
         ArrDeq = copy;
     }
 
