@@ -401,6 +401,20 @@ public class ArrayDesqueTest {
            System.out.println(j);
        }
     }
+
+    @Test
+    public void gayAssTest() {
+       ArrayDeque<Integer> deque = new ArrayDeque<>();
+       for (int i = 1; i <= 16; i++) {
+           deque.addFirst(i);
+           deque.addLast(i+1);
+       }
+       System.out.print(deque);
+       for (int j = 0; j < 16; j++) {
+           deque.removeFirst();
+           deque.removeLast();
+       }
+    }
 }
 
 
