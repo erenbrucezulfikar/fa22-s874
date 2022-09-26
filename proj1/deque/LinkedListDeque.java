@@ -1,9 +1,10 @@
 package deque;
+
 import java.util.Iterator;
 
 public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
 
-    public Iterator<T> iterator(){
+    public Iterator<T> iterator() {
         return new LinkedListDeque.ArraySetIterator();
     }
 
@@ -52,7 +53,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
     }
 
     // class methods
-
+    @Override
     public void addFirst(T item) {
         sentinel.next = new IntNode(item, sentinel.next, sentinel);
         sentinel.next.next.prev = sentinel.next;
@@ -60,7 +61,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
 
     }
 
-
+    @Override
     public void addLast(T item) {
         sentinel.prev = new IntNode(item, sentinel, sentinel.prev);
         sentinel.prev.prev.next = sentinel.prev;
@@ -79,7 +80,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         }
         System.out.println("");
     }
-
+    @Override
     public T removeFirst() {
         if (isEmpty()) {
             return null;
@@ -90,7 +91,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         size = size - 1;
         return copy.item;
     }
-
+    @Override
     public T removeLast() {
         if (isEmpty()) {
             return null;
@@ -101,7 +102,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         size = size - 1;
         return last;
     }
-
+    @Override
     public T get(int index) {
         IntNode copy = sentinel.next;
         for (int i = 0; i <= index; i++) {
@@ -127,7 +128,30 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
             return recursionHelp(sentinel.next, index);
         }
     }
-}
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Deque)) {
+            return false;
+        }
+        if (o == null) {
+            return false;
+        }
+        Deque<T> A = (Deque<T>) o;
+
+        for (int i = 0; i < size(); i++) {
+            if (!(A.get(i).equals(get(i)))) {
+                return false;
+            }
+
+            if (A.size() != size()) {
+                return false;
+            }
+        }
+        return true;
+    }
+    }
+
+
 
 
 
