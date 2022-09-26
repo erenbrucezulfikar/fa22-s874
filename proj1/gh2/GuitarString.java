@@ -3,7 +3,6 @@ package gh2;
 import deque.Deque;
 import deque.LinkedListDeque;
 
-import java.util.ArrayDeque;
 
 //Note: This file will not compile until you complete the Deque implementations
 public class GuitarString {
@@ -43,12 +42,9 @@ public class GuitarString {
      * the Karplus-Strong algorithm.
      */
     public void tic() {
-        // TODO: Dequeue the front sample and enqueue a new sample that is
-        //       the average of the two multiplied by the DECAY factor.
-        //       **Do not call StdAudio.play().**
         double front = buffer.removeFirst();
         double toEnqueue = ((front + buffer.get(0)) / 2) * DECAY;
-        buffer.addFirst(toEnqueue);
+        buffer.addLast(toEnqueue);
     }
 
     /* Return the double at the front of the buffer. */

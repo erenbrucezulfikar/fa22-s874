@@ -14,7 +14,7 @@ public class MaxArrayDeque<T> extends ArrayDeque<T> {
         if (size() == 0) {
             return null;
         } else {
-            T maximum = null;
+            T maximum = this.get(0);
             for (int i = 0; i < size(); i++) {
                 if (comp.compare(maximum, this.get(i)) < 0) {
                     maximum = this.get(i);
@@ -28,7 +28,7 @@ public class MaxArrayDeque<T> extends ArrayDeque<T> {
         if (size() == 0) {
             return null;
         } else {
-            T maximum = null;
+            T maximum = this.get(0);
             for (int i = 0; i < size(); i++) {
                 if (c.compare(maximum, this.get(i)) < 0) {
                     maximum = this.get(i);

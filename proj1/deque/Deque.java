@@ -8,7 +8,7 @@ public interface Deque<T> {
     public void addLast(T item);
 
     default boolean isEmpty() {
-        if (size() == 0){
+        if (size() == 0) {
             return true;
         }
         return false;
@@ -24,4 +24,5 @@ public interface Deque<T> {
     public T removeLast();
 
     public T get(int index);
-}
+
+    }

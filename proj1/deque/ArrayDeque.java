@@ -30,17 +30,19 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     }
 
     // class variables
-    private T[] ArrDeq;
+    private T[] arrdeq;
     private int nextFirst;
     private int first;
     private int last;
+
     private int nextLast;
     private int size;
-
+    private static final int CAP = 8;
+    private static final int NOCAP = 16;
 
     // constructor
     public ArrayDeque() {
-        ArrDeq = (T[]) new Object[8];
+        arrdeq = (T[]) new Object[CAP];
         first = 0;
         last = 0;
         size = 0;
@@ -48,45 +50,45 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
 
     @Override
     public void addFirst(T item) {
-        if (size == ArrDeq.length) {
+        if (size == arrdeq.length) {
             resizeUp(first);
-            first = ArrDeq.length - 1;
-            last = ArrDeq.length / 2 - 1;
+            first = arrdeq.length - 1;
+            last = arrdeq.length / 2 - 1;
         } else if (!isEmpty()) {
-            first = ((((first - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
+            first = ((((first - 1) % arrdeq.length) + arrdeq.length) % arrdeq.length);
         }
-        ArrDeq[first] = item;
+        arrdeq[first] = item;
         size++;
     }
 
     private void resizeUp(int buffer) {
-        T[] copy = (T[]) new Object[ArrDeq.length * 2];
-        for (int i = 0; i < ArrDeq.length; i++) {
-            copy[i] = ArrDeq[(buffer + i) % ArrDeq.length];
+        T[] copy = (T[]) new Object[arrdeq.length * 2];
+        for (int i = 0; i < arrdeq.length; i++) {
+            copy[i] = arrdeq[(buffer + i) % arrdeq.length];
         }
-        ArrDeq = copy;
+        arrdeq = copy;
     }
 
     private void resizeDown() {
-        T[] copy = (T[]) new Object[ArrDeq.length / 2];
-        for (int i = 0; i < ArrDeq.length / 2; i++) {
-            copy[i] = ArrDeq[(i + first) % ArrDeq.length];
+        T[] copy = (T[]) new Object[arrdeq.length / 2];
+        for (int i = 0; i < arrdeq.length / 2; i++) {
+            copy[i] = arrdeq[(i + first) % arrdeq.length];
         }
         first = 0;
         last = copy.length / 2 - 1;
-        ArrDeq = copy;
+        arrdeq = copy;
     }
 
     @Override
     public void addLast(T item) {
-        if (size == ArrDeq.length) {
+        if (size == arrdeq.length) {
             resizeUp(last + 1);
             first = 0;
-            last = ArrDeq.length / 2;
+            last = arrdeq.length / 2;
         } else if (!isEmpty()) {
-            last = (last + 1) % ArrDeq.length;
+            last = (last + 1) % arrdeq.length;
         }
-        ArrDeq[last] = item;
+        arrdeq[last] = item;
         size++;
     }
 
@@ -96,9 +98,9 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     }
 
     public void printDeque() {
-        T[] copy = (T[]) new Object[ArrDeq.length];
+        T[] copy = (T[]) new Object[arrdeq.length];
         for (int i = first + 1; i < last; i++) {
-            copy[i] = ArrDeq[i];
+            copy[i] = arrdeq[i];
         }
         System.out.print(copy);
     }
@@ -110,13 +112,14 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             last = 0;
             return null;
         }
-        if (ArrDeq.length > 16 && (size <= ArrDeq.length * 0.25)) {
+        int i = NOCAP;
+        if (arrdeq.length > i && (size <= arrdeq.length * 0.25)) {
             resizeDown();
         }
-        T value = ArrDeq[first];
-        ArrDeq[first] = null;
+        T value = arrdeq[first];
+        arrdeq[first] = null;
         size--;
-        first = (first + 1) % ArrDeq.length;
+        first = (first + 1) % arrdeq.length;
         if (size == 0) {
             first = 0;
             last = 0;
@@ -131,14 +134,15 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
             last = 0;
             return null;
         }
-        if (ArrDeq.length > 16 && (size < ArrDeq.length * 0.25)) {
+        int i = NOCAP;
+        if (arrdeq.length > i && (size < arrdeq.length * 0.25)) {
             resizeDown();
         }
 
-        T value = ArrDeq[last];
-        ArrDeq[last] = null;
+        T value = arrdeq[last];
+        arrdeq[last] = null;
         size--;
-        last = ((((last - 1) % ArrDeq.length) + ArrDeq.length) % ArrDeq.length);
+        last = ((((last - 1) % arrdeq.length) + arrdeq.length) % arrdeq.length);
         if (size == 0) {
             first = 0;
             last = 0;
@@ -149,7 +153,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     @Override
     public T get(int index) {
 
-        return ArrDeq[(first + index) % ArrDeq.length];
+        return arrdeq[(first + index) % arrdeq.length];
     }
 
     @Override
