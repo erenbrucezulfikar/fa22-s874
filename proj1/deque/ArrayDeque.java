@@ -22,7 +22,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
         }
 
         public T next() {
-            T returnItem = ArrDeq[wizPos];
+            T returnItem = get(wizPos);
             wizPos += 1;
             return returnItem;
 
@@ -36,7 +36,7 @@ public class ArrayDeque<T> implements Deque<T>, Iterable<T> {
     private int last;
     private int nextLast;
     private int size;
-    
+
 
     // constructor
     public ArrayDeque() {

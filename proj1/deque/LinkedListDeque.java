@@ -80,6 +80,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         }
         System.out.println("");
     }
+
     @Override
     public T removeFirst() {
         if (isEmpty()) {
@@ -91,6 +92,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         size = size - 1;
         return copy.item;
     }
+
     @Override
     public T removeLast() {
         if (isEmpty()) {
@@ -102,6 +104,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         size = size - 1;
         return last;
     }
+
     @Override
     public T get(int index) {
         IntNode copy = sentinel.next;
@@ -128,6 +131,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
             return recursionHelp(sentinel.next, index);
         }
     }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Deque)) {
@@ -149,7 +153,7 @@ public class LinkedListDeque<T> implements Deque<T>, Iterable<T> {
         }
         return true;
     }
-    }
+}
 
 
 

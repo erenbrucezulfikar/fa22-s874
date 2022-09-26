@@ -390,6 +390,17 @@ public class ArrayDesqueTest {
         assertEquals(ad.size(), 3);
 
     }
+
+    @Test
+    public void iterTest() {
+       ArrayDeque<Integer> deque = new ArrayDeque<>();
+       for (int i = 1; i < 10; i++) {
+           deque.addLast(i);
+       }
+       for (int j : deque) {
+           System.out.println(j);
+       }
+    }
 }
 
 
