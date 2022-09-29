@@ -4,11 +4,11 @@ ArrayDeque:
 
 Q: Give an example of at least one idea from the staff solution that would have made your solution better (if any).
 
-A: 
+A: Initializing nextLast to 1 would have allowed me to utilize the nextFirst and nextLast variables, which I scraped for first and last variables I created myself.
 
 Q: What's something you felt proud of in your code, if anything?
 
-A:
+A: Something I feel proud of in my code is my resizeUp and reiszeDown function as they are fairly concise and take into account a parameter buffer that makes the code more clever in some ways.
 
 Q: What's something that was particularly inelegant in your code, if anything?
 
@@ -16,7 +16,7 @@ A:
 
 Q: What did you learn by talking to your partner about writing ArrayDeque?
 
-A:
+A: I learned that they are many approaches to the same method and this is because your implementations are based on how you implemented other methods. So your work builds on itself.
 
 Q: What do you wish you would have known before writing ArrayDeque, if anything?
 
@@ -24,27 +24,26 @@ A:
 
 Q: If you wrote ArrayDeque again, what would you do differently, if anything?
 
-A:
-
+A: I would recode my resize method to only have one resize method, rather then having one for resizing up and one for resizing down. One resize method is more concise.
 -----
 
 LinkedListDeque:
 
 Q: Give an example of at least one idea from the staff solution that would have made your solution better (if any).
 
-A: 
+A: I think saving oldPrev and newPrev was a clever idea that could've helped me visualize the data structure better.
 
 Q: What's something you felt proud of in your code, if anything?
 
-A:
+A:I felt proud of my getRecursive method because I feel like the method and its function is very concise and clear.
 
 Q: What's something that was particularly inelegant in your code, if anything?
 
-A:
+A: I feel like my equals(), method is inelegant and I believe there is possibly a cleaner way of writing it.
 
 Q: What did you learn by talking to your partner about writing LinkedListDeque?
 
-A:
+A: I learned that the variety of different implementations of LinkedListDeque is less than that of ArrayDeque, possibly because there is more freedom allowed in ArrayDeque.
 
 Q: What do you wish you would have known before writing LinkedListDeque, if anything?
 
@@ -60,4 +59,4 @@ Meta:
 
 Q: Did you like this design review process? Anything we should do differently next time?
 
-A: 
+A: Yeah it was pretty cool.f
