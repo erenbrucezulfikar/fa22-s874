@@ -48,22 +48,18 @@ public class Percolation {
                     percocet.union(xyTo1D(row, col), vBott);
                 }
             }
-            if (isOpen(row, col + 1)) {
-                percocet.union(xyTo1D(row, col), xyTo1D(row, col + 1));
-
-            }
-            if (isOpen(row, col - 1)) {
-                percocet.union(xyTo1D(row, col), xyTo1D(row, col - 1));
-
-            }
-            if (isOpen(row + 1, col)) {
-                percocet.union(xyTo1D(row, col), xyTo1D(row + 1, col));
-
-            }
-            if (isOpen(row - 1, col)) {
-                percocet.union(xyTo1D(row, col), xyTo1D(row - 1, col));
-
-            }
+        if (isOpen(row, col + 1) && col < n - 1) {
+            percocet.union(xyTo1D(row, col), xyTo1D(row, col + 1));
+        }
+        if (isOpen(row, col - 1) && col > 0) {
+            percocet.union(xyTo1D(row, col), xyTo1D(row, col - 1));
+        }
+        if (isOpen(row + 1, col) && row < n - 1) {
+            percocet.union(xyTo1D(row, col), xyTo1D(row + 1, col));
+        }
+        if (isOpen(row - 1, col) && row > 0) {
+            percocet.union(xyTo1D(row, col), xyTo1D(row - 1, col));
+        }
         }
 
 
