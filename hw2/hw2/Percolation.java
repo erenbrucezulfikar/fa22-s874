@@ -25,13 +25,6 @@ public class Percolation {
         for (int i = 0; i < n; i++) {
             for (int j = 0; i < n; i++) {
                 grid[i][j] = false;
-                if (i == 0){
-                   perc.union(n * n, xyTo1D(i, j));
-                   perco.union(n * n, xyTo1D(i, j));
-                }
-                if (i == n - 1){
-                    perc.union(n * n, xyTo1D(i, j));
-            }
         }
     }
 
@@ -48,19 +41,26 @@ public class Percolation {
             grid[row][col] = true;
             numOpen += 1;
         }
-        if (row < n - 1 && grid[row + 1][col]) {
+        if (row == 0){
+            perc.union(n * n, xyTo1D(row, col));
+            perco.union(n * n, xyTo1D(row, col));
+        }
+        if (row == n - 1){
+            perc.union(n * n, xyTo1D(row, col));
+        }
+        if (isOpen(row + 1, col)) {
             perc.union(xyTo1D(row + 1, col), xyTo1D(row, col));
             perco.union(xyTo1D(row + 1, col), xyTo1D(row, col));
         }
-        if (row > 0 && grid[row - 1][col]) {
+        if (isOpen(row - 1, col)) {
             perc.union(xyTo1D(row - 1, col), xyTo1D(row, col));
             perco.union(xyTo1D(row - 1, col), xyTo1D(row, col));
         }
-        if (col < n - 1 && grid[row][col + 1]) {
+        if (isOpen(row, col + 1)) {
             perc.union(xyTo1D(row, col + 1), xyTo1D(row, col));
             perco.union(xyTo1D(row, col + 1), xyTo1D(row, col));
         }
-        if (col > 0 && grid[row][col - 1]) {
+        if (isOpen(row, col - 1)) {
             perc.union(xyTo1D(row, col - 1), xyTo1D(row, col));
             perco.union(xyTo1D(row, col - 1), xyTo1D(row, col));
         }
@@ -74,10 +74,7 @@ public class Percolation {
     }
 
     public boolean isFull(int row, int col) {
-        if (row > n - 1 || row < 0 || col > n - 1 || col < 0) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        if (perc.connected(xyTo1D(row, col), n * n)) {
+        if (perco.connected(xyTo1D(row, col), vTop) && isOpen(row, col)) {
             return true;
         }
         return false;
