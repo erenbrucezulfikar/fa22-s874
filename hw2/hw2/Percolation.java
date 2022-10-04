@@ -6,6 +6,7 @@ public class Percolation {
     private int numOpen;
     private boolean[][] grid;
     private WeightedQuickUnionUF percocet;
+    //private WeightedQuickUnionUF mpercocet;
     private int vTop;
     private int vBott;
     private int n;
@@ -38,6 +39,7 @@ public class Percolation {
         if (!(grid[row][col])) {
             grid[row][col] = true;
             numOpen += 1;
+        }
             if (row == 0) {
                 percocet.union(xyTo1D(row, col), vTop);
             }
@@ -46,20 +48,24 @@ public class Percolation {
                     percocet.union(xyTo1D(row, col), vBott);
                 }
             }
-            if (isOpen(row, col + 1) && col < n - 1) {
+            if (isOpen(row, col + 1)) {
                 percocet.union(xyTo1D(row, col), xyTo1D(row, col + 1));
+
             }
-            if (isOpen(row, col - 1) && col > 0) {
+            if (isOpen(row, col - 1)) {
                 percocet.union(xyTo1D(row, col), xyTo1D(row, col - 1));
+
             }
-            if (isOpen(row + 1, col) && row < n - 1) {
+            if (isOpen(row + 1, col)) {
                 percocet.union(xyTo1D(row, col), xyTo1D(row + 1, col));
+
             }
-            if (isOpen(row - 1, col) && row > 0) {
+            if (isOpen(row - 1, col)) {
                 percocet.union(xyTo1D(row, col), xyTo1D(row - 1, col));
+
             }
         }
-    }
+
 
     public boolean isOpen(int row, int col){
         if (col < n && row < n && row >= 0 && col >= 0){
@@ -71,13 +77,12 @@ public class Percolation {
     public boolean isFull(int row, int col) {
         if (row >= n || row < 0 || col >= n || col < 0) {
             throw new java.lang.IndexOutOfBoundsException();
-        } else {
-            if (isOpen(row, col)) {
-                return percocet.connected(xyTo1D(row, col), vTop);
-            } else {
-                return false;
-            }
         }
+        if (isOpen(row, col)) {
+            return percocet.connected(xyTo1D(row, col), vTop);
+        }
+        return false;
+
     }
     public int numberOfOpenSites(){
         return numOpen;
