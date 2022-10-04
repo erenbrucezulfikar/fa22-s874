@@ -30,7 +30,7 @@ public class Percolation {
 
     }
 
-    public int xyTo1D(int row, int col) {
+    private int xyTo1D(int row, int col) {
         return row * n + col;
     }
 
@@ -80,7 +80,7 @@ public class Percolation {
     }
 
     public boolean isFull(int row, int col) {
-        if (mpercocet.connected(xyTo1D(row, col), vTop)){
+        if (mpercocet.connected(xyTo1D(row, col), vTop)) {
             return true;
         }
         return false;
