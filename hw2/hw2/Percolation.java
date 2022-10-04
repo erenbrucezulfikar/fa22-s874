@@ -27,6 +27,7 @@ public class Percolation {
                 grid[i][j] = false;
                 if (i == 0){
                    perc.union(n * n, xyTo1D(i, j));
+                   perco.union(n * n, xyTo1D(i, j));
                 }
                 if (i == n - 1){
                     perc.union(n * n, xyTo1D(i, j));
