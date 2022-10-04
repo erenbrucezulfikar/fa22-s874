@@ -39,7 +39,6 @@ public class Percolation {
         if (!(grid[row][col])) {
             grid[row][col] = true;
             numOpen += 1;
-        }
             if (row == 0) {
                 percocet.union(xyTo1D(row, col), vTop);
             }
@@ -48,6 +47,8 @@ public class Percolation {
                     percocet.union(xyTo1D(row, col), vBott);
                 }
             }
+        }
+
         if (isOpen(row, col + 1) && col < n - 1) {
             percocet.union(xyTo1D(row, col), xyTo1D(row, col + 1));
         }
@@ -66,8 +67,9 @@ public class Percolation {
     public boolean isOpen(int row, int col){
         if (col < n && row < n && row >= 0 && col >= 0){
             return grid[row][col];
+        } else {
+            return false;
         }
-        return false;
     }
 
     public boolean isFull(int row, int col) {
