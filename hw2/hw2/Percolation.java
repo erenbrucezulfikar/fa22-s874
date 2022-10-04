@@ -77,7 +77,7 @@ public class Percolation {
         if (row > n - 1 || row < 0 || col > n - 1 || col < 0) {
             throw new ArrayIndexOutOfBoundsException();
         }
-        if (perc.connected(xyTo1D(row, col), vTop) && isOpen(row, col)) {
+        if (perc.connected(xyTo1D(row, col), n * n)) {
             return true;
         }
         return false;
