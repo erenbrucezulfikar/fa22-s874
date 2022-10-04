@@ -18,11 +18,10 @@ public class Percolation {
         }
         grid = new boolean[n][n];
         numOpen = 0;
-        perc = new WeightedQuickUnionUF(n * (n + 2));
-        perco = new WeightedQuickUnionUF(n * (n + 1));
+        perc = new WeightedQuickUnionUF(n * n + 2);
+        perco = new WeightedQuickUnionUF(n * n + 1);
         vTop = n * n;
         vBott = n * n - 1;
-        // remember backwash!
         for (int i = 0; i < n; i++) {
             for (int j = 0; i < n; i++) {
                 grid[i][j] = false;
@@ -41,7 +40,7 @@ public class Percolation {
     }
 
     public void open(int row, int col) {
-        if (row >= n || row < 0 || col >= n || col < 0) {
+        if (row > n - 1 || row < 0 || col > n - 1 || col < 0) {
             throw new ArrayIndexOutOfBoundsException();
         }
         if (!grid[row][col]) {
@@ -67,13 +66,16 @@ public class Percolation {
     }
 
     public boolean isOpen(int row, int col) {
-        if (row >= n || row < 0 || col >= n || col < 0) {
-            throw new ArrayIndexOutOfBoundsException();
+        if (row < n && row >= 0 && col < n && col >= 0) {
+            return grid[row][col];
         }
-        return grid[row][col];
+        return false;
     }
 
     public boolean isFull(int row, int col) {
+        if (row > n - 1 || row < 0 || col > n - 1 || col < 0) {
+            throw new ArrayIndexOutOfBoundsException();
+        }
         if (perc.connected(xyTo1D(row, col), vTop) && isOpen(row, col)) {
             return true;
         }
@@ -86,7 +88,7 @@ public class Percolation {
     }
 
     public boolean percolates() {
-        return perc.connected(vTop, vBott);
+        return perco.connected(vTop, vBott);
 
     }
 }
