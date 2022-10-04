@@ -25,8 +25,15 @@ public class Percolation {
         for (int i = 0; i < n; i++) {
             for (int j = 0; i < n; i++) {
                 grid[i][j] = false;
+                if (i == 0){
+                    perc.union(n * n, xyTo1D(i, j));
+                    perco.union(n * n, xyTo1D(i, j));
+                }
+                if (i == n - 1){
+                    perc.union(n * n, xyTo1D(i, j));
+                }
+            }
         }
-    }
 
     }
     private int xyTo1D(int row, int col) {
@@ -40,29 +47,30 @@ public class Percolation {
         if (!grid[row][col]) {
             grid[row][col] = true;
             numOpen += 1;
-        }
-        if (row == 0){
-            perc.union(n * n, xyTo1D(row, col));
-            perco.union(n * n, xyTo1D(row, col));
-        }
-        if (row == n - 1){
-            perc.union(n * n, xyTo1D(row, col));
-        }
-        if (grid[row + 1][col]) {
-            perc.union(xyTo1D(row + 1, col), xyTo1D(row, col));
-            perco.union(xyTo1D(row + 1, col), xyTo1D(row, col));
-        }
-        if (grid[row - 1][col]) {
-            perc.union(xyTo1D(row - 1, col), xyTo1D(row, col));
-            perco.union(xyTo1D(row - 1, col), xyTo1D(row, col));
-        }
-        if (grid[row][col + 1]) {
-            perc.union(xyTo1D(row, col + 1), xyTo1D(row, col));
-            perco.union(xyTo1D(row, col + 1), xyTo1D(row, col));
-        }
-        if (grid[row][col - 1]) {
-            perc.union(xyTo1D(row, col - 1), xyTo1D(row, col));
-            perco.union(xyTo1D(row, col - 1), xyTo1D(row, col));
+
+            if (row == 0) {
+                perc.union(n * n, xyTo1D(row, col));
+                perco.union(n * n, xyTo1D(row, col));
+            }
+            if (row == n - 1) {
+                perc.union(n * n, xyTo1D(row, col));
+            }
+            if (isOpen(row + 1, col)) {
+                perc.union(xyTo1D(row + 1, col), xyTo1D(row, col));
+                perco.union(xyTo1D(row + 1, col), xyTo1D(row, col));
+            }
+            if (isOpen(row - 1, col)) {
+                perc.union(xyTo1D(row - 1, col), xyTo1D(row, col));
+                perco.union(xyTo1D(row - 1, col), xyTo1D(row, col));
+            }
+            if (isOpen(row, col + 1)) {
+                perc.union(xyTo1D(row, col + 1), xyTo1D(row, col));
+                perco.union(xyTo1D(row, col + 1), xyTo1D(row, col));
+            }
+            if (isOpen(row, col - 1)) {
+                perc.union(xyTo1D(row, col - 1), xyTo1D(row, col));
+                perco.union(xyTo1D(row, col - 1), xyTo1D(row, col));
+            }
         }
     }
 
@@ -90,4 +98,3 @@ public class Percolation {
 
     }
 }
-
