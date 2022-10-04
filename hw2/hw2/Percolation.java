@@ -48,19 +48,19 @@ public class Percolation {
         if (row == n - 1){
             perc.union(n * n, xyTo1D(row, col));
         }
-        if (isOpen(row + 1, col)) {
+        if (grid[row + 1][col]) {
             perc.union(xyTo1D(row + 1, col), xyTo1D(row, col));
             perco.union(xyTo1D(row + 1, col), xyTo1D(row, col));
         }
-        if (isOpen(row - 1, col)) {
+        if (grid[row - 1][col]) {
             perc.union(xyTo1D(row - 1, col), xyTo1D(row, col));
             perco.union(xyTo1D(row - 1, col), xyTo1D(row, col));
         }
-        if (isOpen(row, col + 1)) {
+        if (grid[row][col + 1]) {
             perc.union(xyTo1D(row, col + 1), xyTo1D(row, col));
             perco.union(xyTo1D(row, col + 1), xyTo1D(row, col));
         }
-        if (isOpen(row, col - 1)) {
+        if (grid[row][col - 1]) {
             perc.union(xyTo1D(row, col - 1), xyTo1D(row, col));
             perco.union(xyTo1D(row, col - 1), xyTo1D(row, col));
         }
