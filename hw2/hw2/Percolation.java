@@ -71,11 +71,13 @@ public class Percolation {
     public boolean isFull(int row, int col) {
         if (row >= n || row < 0 || col >= n || col < 0) {
             throw new java.lang.IndexOutOfBoundsException();
+        } else {
+            if (isOpen(row, col)) {
+                return percocet.connected(xyTo1D(row, col), vTop);
+            } else {
+                return false;
+            }
         }
-        if (isOpen(row, col)) {
-            return percocet.connected(xyTo1D(row, col), vTop);
-        }
-        return false;
     }
     public int numberOfOpenSites(){
         return numOpen;
