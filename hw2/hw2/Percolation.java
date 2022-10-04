@@ -74,7 +74,7 @@ public class Percolation {
     }
 
     public boolean isFull(int row, int col) {
-        if (perco.connected(xyTo1D(row, col), vTop) && isOpen(row, col)) {
+        if (perc.connected(xyTo1D(row, col), vTop) && isOpen(row, col)) {
             return true;
         }
         return false;
