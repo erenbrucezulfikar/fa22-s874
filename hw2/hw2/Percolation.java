@@ -7,7 +7,7 @@ public class Percolation {
     private boolean[][] grid;
     private WeightedQuickUnionUF percocet;
     //private WeightedQuickUnionUF mpercocet;
-    private int vTop;
+    private int vTop = 0;
     private int vBott;
     private int n;
 
@@ -20,7 +20,6 @@ public class Percolation {
         percocet = new WeightedQuickUnionUF(n * n + 2);
         //mpercocet = new WeightedQuickUnionUF(n * n + 1);
         numOpen = 0;
-        vTop = n * n;
         vBott = n * n + 1;
         for (int i = 0; i < n; i++){
             for (int j = 0; j < n; j++){
