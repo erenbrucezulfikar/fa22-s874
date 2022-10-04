@@ -18,10 +18,10 @@ public class Percolation {
         }
         grid = new boolean[n][n];
         numOpen = 0;
-        perc = new WeightedQuickUnionUF(n * (n + 2));
-        perco = new WeightedQuickUnionUF(n * (n + 1));
+        perc = new WeightedQuickUnionUF(n * n + 2);
+        perco = new WeightedQuickUnionUF(n * n + 1);
         vTop = n * n;
-        vBott = n * n - 1;
+        vBott = n * n + 1;
         // remember backwash!
         for (int i = 0; i < n; i++) {
             for (int j = 0; i < n; i++) {
