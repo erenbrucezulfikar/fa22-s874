@@ -84,14 +84,6 @@ public class Percolation {
             return true;
         }
         return false;
-        //if (row >= n || row < 0 || col >= n || col < 0) {
-          //  throw new java.lang.IndexOutOfBoundsException();
-        //}
-        //if (isOpen(row, col)) {
-          //  return percocet.connected(xyTo1D(row, col), vTop);
-        //}
-        //return false;
-
     }
 
     public int numberOfOpenSites() {
