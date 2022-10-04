@@ -11,7 +11,7 @@ public class Percolation {
     private int n;
 
     public Percolation(int N){
-        if (N >= 0){
+        if (N <= 0){
             throw new java.lang.IllegalArgumentException();
         }
         n = N;
