@@ -22,7 +22,6 @@ public class Percolation {
         perco = new WeightedQuickUnionUF(n * n + 1);
         vTop = n * n;
         vBott = n * n + 1;
-        // remember backwash!
         for (int i = 0; i < n; i++) {
             for (int j = 0; i < n; i++) {
                 grid[i][j] = false;
@@ -31,7 +30,7 @@ public class Percolation {
                    perco.union(vTop, xyTo1D(i, j));
                 }
                 if (i == n - 1){
-                    perc.union(vTop + 1, xyTo1D(i, j));
+                    perc.union(vBott + 1, xyTo1D(i, j));
             }
         }
     }
