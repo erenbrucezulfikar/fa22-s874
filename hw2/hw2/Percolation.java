@@ -49,16 +49,16 @@ public class Percolation {
             }
         }
 
-        if (isOpen(row, col + 1) && col < n - 1) {
+        if (isOpen(row, col + 1) && col < n) {
             percocet.union(xyTo1D(row, col), xyTo1D(row, col + 1));
         }
-        if (isOpen(row, col - 1) && col > 0) {
+        if (isOpen(row, col - 1) && col >= 0) {
             percocet.union(xyTo1D(row, col), xyTo1D(row, col - 1));
         }
-        if (isOpen(row + 1, col) && row < n - 1) {
+        if (isOpen(row + 1, col) && row < n) {
             percocet.union(xyTo1D(row, col), xyTo1D(row + 1, col));
         }
-        if (isOpen(row - 1, col) && row > 0) {
+        if (isOpen(row - 1, col) && row >= 0) {
             percocet.union(xyTo1D(row, col), xyTo1D(row - 1, col));
         }
         }
