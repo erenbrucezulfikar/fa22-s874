@@ -38,6 +38,9 @@ public class Percolation {
 
     }
     private int xyTo1D(int row, int col) {
+        if (row >= n || row < 0 || col >= n || col < 0) {
+            throw new ArrayIndexOutOfBoundsException();
+        }
         return n * row + col;
     }
 
@@ -75,6 +78,9 @@ public class Percolation {
     }
 
     public boolean isFull(int row, int col) {
+        if (row >= n || row < 0 || col >= n || col < 0) {
+            throw new ArrayIndexOutOfBoundsException();
+        }
         if (perco.connected(xyTo1D(row, col), vTop) && isOpen(row, col)) {
             return true;
         }
