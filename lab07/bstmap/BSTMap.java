@@ -7,7 +7,7 @@ public class BSTMap<K extends Comparable<K>, V> implements Map61B<K, V> {
     private Node root;
     private int size;
 
-    private class Node<K, V> {
+    private class Node {
         private K key;
         private V value;
 
@@ -67,7 +67,7 @@ public class BSTMap<K extends Comparable<K>, V> implements Map61B<K, V> {
         if (ret == null) {
             return null;
         }
-        return (V) ret.value;
+        return ret.value;
     }
 
     private Node getHelp(Node n, K key) {
