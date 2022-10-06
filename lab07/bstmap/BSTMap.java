@@ -3,7 +3,7 @@ package bstmap;
 import java.util.Set;
 import java.util.Iterator;
 
-public class BSTMap<K extends Comparable, V> implements Map61B<K, V> {
+public class BSTMap<K extends Comparable<K>, V> implements Map61B<K, V> {
     private Node root;
     private int size;
 
