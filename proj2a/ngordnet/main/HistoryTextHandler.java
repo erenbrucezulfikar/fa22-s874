@@ -17,11 +17,11 @@ public class HistoryTextHandler extends NgordnetQueryHandler {
 
     public String handle(NgordnetQuery q) {
         List<String> words = q.words();
-
         String response = "";
-
+        int startYear = q.startYear();
+        int endYear = q.endYear();
         for (String s : words) {
-            response += s + ": " + mapp.weightHistory(s).toString() + "\n";
+            response += s + ": " + mapp.weightHistory(s, startYear, endYear).toString() + "\n";
         }
         return response;
     }

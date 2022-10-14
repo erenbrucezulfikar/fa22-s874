@@ -22,8 +22,10 @@ public class HistoryHandler extends NgordnetQueryHandler {
     public String handle(NgordnetQuery q) {
         List<TimeSeries> list = new ArrayList<>();
         List<String> w = q.words();
+        int startYear = q.startYear();
+        int endYear = q.endYear();
         for (String word : w) {
-            list.add(map.weightHistory(word));
+            list.add(map.weightHistory(word, startYear, endYear));
         }
         XYChart chart = Plotter.generateTimeSeriesChart(w, list);
         String str = Plotter.encodeChartAsString(chart);
