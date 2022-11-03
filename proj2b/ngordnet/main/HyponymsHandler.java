@@ -2,14 +2,17 @@ package ngordnet.main;
 
 import ngordnet.hugbrowsermagic.NgordnetQuery;
 import ngordnet.hugbrowsermagic.NgordnetQueryHandler;
+import ngordnet.ngrams.NGramMap;
 
 import java.util.List;
 
 public class HyponymsHandler extends NgordnetQueryHandler {
 
     private WordNet wordN;
-    public HyponymsHandler(WordNet worN){
+    private NGramMap nGrams;
+    public HyponymsHandler(WordNet worN, NGramMap nGram){
         this.wordN =  worN;
+        this.nGrams = nGram;
     }
     @Override
     public String handle(NgordnetQuery q) {

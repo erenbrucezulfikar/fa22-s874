@@ -1,6 +1,9 @@
 package ngordnet.proj2b_testing;
 
 import ngordnet.hugbrowsermagic.NgordnetQueryHandler;
+import ngordnet.main.HyponymsHandler;
+import ngordnet.main.WordNet;
+import ngordnet.ngrams.NGramMap;
 
 
 public class AutograderBuddy {
@@ -9,6 +12,9 @@ public class AutograderBuddy {
             String wordFile, String countFile,
             String synsetFile, String hyponymFile) {
 
-        return null;
+        WordNet wordNet = new WordNet(synsetFile, hyponymFile);
+        NGramMap nGramMap = new NGramMap(wordFile, countFile);
+
+        return new HyponymsHandler(wordNet, nGramMap);
     }
 }

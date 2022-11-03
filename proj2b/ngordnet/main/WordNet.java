@@ -2,10 +2,7 @@ package ngordnet.main;
 
 import edu.princeton.cs.algs4.In;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class WordNet {
     private Graph graph;
@@ -51,15 +48,22 @@ public class WordNet {
     }
 
     public String getHyponyms(List<String> words){
-        ArrayList<String> allWords = new ArrayList<>();
-        for(String word: words){
-            allWords.addAll(graph.findAllChildren(word));
+        HashSet<String> allWords = new HashSet<>();
+
+        allWords.addAll(graph.findAllChildren(words.get(0)));
+
+        HashSet<String> set;
+        for (int i = 1; i < words.size(); i++){
+            set = new HashSet<String>();
+            set.addAll(graph.findAllChildren(words.get(i)));
+            allWords.retainAll(set);
         }
 
         return formatList(allWords);
     }
 
-    public String formatList(ArrayList<String> wordList) {
+    public String formatList(HashSet<String> wordSet) {
+        ArrayList<String> wordList = new ArrayList<>(wordSet);
         wordList.sort(String::compareToIgnoreCase);
 
         String words = "";
