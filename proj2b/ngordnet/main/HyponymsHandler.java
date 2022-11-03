@@ -3,13 +3,12 @@ package ngordnet.main;
 import ngordnet.hugbrowsermagic.NgordnetQuery;
 import ngordnet.hugbrowsermagic.NgordnetQueryHandler;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class HyponymHandler extends NgordnetQueryHandler {
+public class HyponymsHandler extends NgordnetQueryHandler {
 
     private WordNet wordN;
-    public HyponymHandler(WordNet worN){
+    public HyponymsHandler(WordNet worN){
         this.wordN =  worN;
     }
     @Override
