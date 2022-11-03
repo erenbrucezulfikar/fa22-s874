@@ -46,8 +46,11 @@ public class Graph<T>{
     public HashSet<String> findAllChildren(String key){
         ArrayList<Node> words = (ArrayList<Node>) this.graphStr.get(key);
         HashSet<String> children = new HashSet<>();
-        for (Node word: words) {
-            DFS(word, children);
+        if (words != null) {
+            for (Node word : words) {
+                DFS(word, children);
+
+            }
         }
         return children;
     }

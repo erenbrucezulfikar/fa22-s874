@@ -64,7 +64,7 @@ public class WordNet {
 
     public String formatList(HashSet<String> wordSet) {
         ArrayList<String> wordList = new ArrayList<>(wordSet);
-        wordList.sort(String::compareToIgnoreCase);
+        wordList.sort(String::compareTo);
 
         String words = "";
 
