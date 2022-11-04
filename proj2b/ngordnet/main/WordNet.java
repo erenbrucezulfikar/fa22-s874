@@ -74,6 +74,9 @@ public class WordNet {
             return getHyponyms(words);
         }
         HashSet<String> allWords = new HashSet<>();
+        if (words.isEmpty()){
+            return "[]";
+        }
         allWords.addAll(graph.findAllChildren(words.get(0)));
         HashSet<String> set;
         for (int i = 1; i < words.size(); i++) {
@@ -91,10 +94,12 @@ public class WordNet {
         Double pop = 0.0;
         for (String word: allWords) {
             pop = wordPop(word, start, end);
-            if (!popToWords.containsKey(pop)){
-                popToWords.put(pop, new ArrayList<String>());
+            if (pop != 0.0) {
+                if (!popToWords.containsKey(pop)) {
+                    popToWords.put(pop, new ArrayList<String>());
+                }
+                popToWords.get(pop).add(word);
             }
-            popToWords.get(pop).add(word);
 
             //wordPopMap.put(word, wordPop(word, start, end));
 

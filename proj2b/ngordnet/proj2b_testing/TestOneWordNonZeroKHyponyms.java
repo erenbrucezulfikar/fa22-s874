@@ -95,4 +95,16 @@ public class TestOneWordNonZeroKHyponyms {
         String expected = "[dog]";
         assertEquals(expected, actual);
     }
+    @Test
+    public void test() {
+
+        List<String> words = List.of("donor");
+
+        NgordnetQuery nq = new NgordnetQuery(words, 1470, 2019, 6);
+        String actual = studentHandler.handle(nq);
+
+        // The three most popular dash hyponyms were break, dash, and style in alphabetical order
+        String expected = "[break, dash, style]";
+        assertEquals(expected, actual);
+    }
 }
