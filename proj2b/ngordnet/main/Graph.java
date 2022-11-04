@@ -16,11 +16,8 @@ public class Graph<T>{
         ArrayList<Node> children;
 
         private Node (int k, String v) {
-            //key = k;
             children = new ArrayList<Node>();
             id = k;
-            //idList = new ArrayList<Integer>();
-            //idList.add(k);
             value = v;
         }
 
@@ -119,20 +116,6 @@ public class Graph<T>{
         System.out.println();
 
     }
-
-    /*
-    public void addEdge(Node src, Node des){
-        if (!graph.containsKey(src)){
-            createNode(src);
-        }
-        if (graph.containsKey(src) && !graph.containsKey(des)){
-            createNode(des);
-        }
-        if (graph.containsKey(src) && graph.containsKey(des)){
-            graph.put(src, des); //want to find a method of treeset that inserts des node
-        }
-
-     */
 
 
 

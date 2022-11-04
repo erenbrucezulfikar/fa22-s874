@@ -15,10 +15,10 @@ import static org.junit.Assert.assertEquals;
  *  your handler is instantiated.
  */
 public class TestMultiWordNonZeroKHyponyms {
-    public static final String WORDS_FILE = "data/ngrams/top_14377_words.csv";
-    public static final String TOTAL_COUNTS_FILE = "data/ngrams/total_counts.csv";
-    public static final String SYNSET_FILE = "data/wordnet/synsets.txt";
-    public static final String HYPONYM_FILE = "data/wordnet/hyponyms.txt";
+    public static final String WORDS_FILE = "ngordnet/data-2/ngrams/top_14377_words.csv";
+    public static final String TOTAL_COUNTS_FILE = "ngordnet/data-2/ngrams/total_counts.csv";
+    public static final String SYNSET_FILE = "ngordnet/data-2/wordnet/synsets.txt";
+    public static final String HYPONYM_FILE = "ngordnet/data-2/wordnet/hyponyms.txt";
 
     private static final NgordnetQueryHandler studentHandler = AutograderBuddy.getHyponymHandler(
             WORDS_FILE, TOTAL_COUNTS_FILE, SYNSET_FILE, HYPONYM_FILE);

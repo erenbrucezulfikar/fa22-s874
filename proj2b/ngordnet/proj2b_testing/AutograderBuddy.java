@@ -12,8 +12,9 @@ public class AutograderBuddy {
             String wordFile, String countFile,
             String synsetFile, String hyponymFile) {
 
-        WordNet wordNet = new WordNet(synsetFile, hyponymFile);
         NGramMap nGramMap = new NGramMap(wordFile, countFile);
+        WordNet wordNet = new WordNet(synsetFile, hyponymFile, nGramMap);
+
 
         return new HyponymsHandler(wordNet, nGramMap);
     }

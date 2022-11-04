@@ -19,7 +19,8 @@ public class HyponymsHandler extends NgordnetQueryHandler {
         List<String> words = q.words();
         int startYear = q.startYear();
         int endYear = q.endYear();
+        int k = q.k();
 
-        return wordN.getHyponyms(words);
+        return wordN.getHyponyms(words, k, startYear, endYear);
     }
 }

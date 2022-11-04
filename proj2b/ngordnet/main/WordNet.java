@@ -1,11 +1,15 @@
 package ngordnet.main;
 
 import edu.princeton.cs.algs4.In;
+import ngordnet.ngrams.NGramMap;
+import ngordnet.ngrams.TimeSeries;
 
 import java.util.*;
 
 public class WordNet {
     private Graph graph;
+
+    private NGramMap nGramMap;
 
     public WordNet(String synsets, String hyponyms) {
         //parses through the first file, adds integer as a key string representation as value e.g 0 : action
@@ -43,8 +47,11 @@ public class WordNet {
 
             readed2 = line2.readLine();
         }
+    }
 
-
+    public WordNet(String synsets, String hyponyms, NGramMap map){
+        this(synsets, hyponyms);
+        this.nGramMap = map;
     }
 
     public String getHyponyms(List<String> words){
@@ -54,7 +61,7 @@ public class WordNet {
 
         HashSet<String> set;
         for (int i = 1; i < words.size(); i++){
-            set = new HashSet<String>();
+            set = new HashSet<>();
             set.addAll(graph.findAllChildren(words.get(i)));
             allWords.retainAll(set);
         }
@@ -62,7 +69,105 @@ public class WordNet {
         return formatList(allWords);
     }
 
+    public String getHyponyms(List<String> words, int k, int start, int end) {
+        if (k == 0) {
+            return getHyponyms(words);
+        }
+        HashSet<String> allWords = new HashSet<>();
+        allWords.addAll(graph.findAllChildren(words.get(0)));
+        HashSet<String> set;
+        for (int i = 1; i < words.size(); i++) {
+            set = new HashSet<String>();
+            set.addAll(graph.findAllChildren(words.get(i)));
+            allWords.retainAll(set);
+        }
+        //System.out.println(formatList(allWords));
+        //HashMap<String, Double> wordPopMap = new HashMap<String, Double>();
+        HashMap<Double, ArrayList<String>> popToWords = new HashMap<>();
+
+        //ArrayList<Double> list = new ArrayList<>();
+        //HashMap<String, Double> sortedWordMap = new HashMap<String, Double>();
+
+        Double pop = 0.0;
+        for (String word: allWords) {
+            pop = wordPop(word, start, end);
+            if (!popToWords.containsKey(pop)){
+                popToWords.put(pop, new ArrayList<String>());
+            }
+            popToWords.get(pop).add(word);
+
+            //wordPopMap.put(word, wordPop(word, start, end));
+
+            //System.out.println("Word: " + word + " Pop: " + pop);
+        }
+
+        List<Double> list = new ArrayList<>(popToWords.keySet());
+        Collections.sort(list);
+        ArrayList<String> sortedWords = new ArrayList<>();
+        ArrayList<String> subset;
+        for (Double val: list){
+            subset = popToWords.get(val);
+            subset.sort(String::compareTo);
+            Collections.reverse(subset);
+            sortedWords.addAll(subset);
+
+        }
+        //System.out.println(formatList(sortedWords));
+
+
+        //ArrayList<String> wordsList = new ArrayList<>(sortedWordMap.keySet());
+        if (k >= sortedWords.size()){
+            return formatList(sortedWords);
+        }
+
+        return formatList(sortedWords.subList(sortedWords.size() - k, sortedWords.size()));
+
+
+    }
+
+    public Double wordPop(String word, Integer start, Integer end) {
+        TimeSeries series = nGramMap.countHistory(word, start, end);
+        Double popSum = Double.valueOf(0);
+        for(Integer year: series.keySet()){
+            popSum += series.get(year);
+        }
+        return popSum;
+    }
+
+    public List<String> historyOfWords(String wordfile, String countfile, int start, int end) {
+        NGramMap ngram = new NGramMap(wordfile, countfile);
+        TimeSeries n = ngram.countHistory(wordfile, start, end);
+            return new ArrayList<>();
+    }
+
+
+        //all words is all the words so far
+        //find the popularity per word in all words and sort all words based on that
+        //create a new set of k words with the k highest popularity
+        //then call formatList() on this new set.
+
+
     public String formatList(HashSet<String> wordSet) {
+        ArrayList<String> wordList = new ArrayList<>(wordSet);
+        wordList.sort(String:: compareTo);
+
+
+
+        String words = "";
+
+        for (int i = 0; i < wordList.size() - 1; i++) {
+            words += wordList.get(i) + ", ";
+        }
+        if (!wordList.isEmpty()) {
+            words += wordList.get(wordList.size() - 1);
+        }
+
+
+
+        return "[" + words +"]";
+
+    }
+    public String formatList(List<String> wordSet) {
         ArrayList<String> wordList = new ArrayList<>(wordSet);
         wordList.sort(String::compareTo);
 
@@ -80,68 +185,5 @@ public class WordNet {
         return "[" + words +"]";
 
     }
-        /*
-        HashMap wordToWord = new HashMap<Integer, Integer>();
-        In line2 = new In(hyponyms);
-        String readed2 = line2.readLine();
-        while (readed2 != null) {
-            String[] splitList = readed2.split(",");
-            int parent = Integer.parseInt(splitList[0]);
-            ArrayList<Integer> children = new ArrayList<>();
-            for (int i = 1; i <= splitList.length; i++) {
-                children.add(Integer.valueOf(splitList[i]));
-            }
-        }*/
 
-
-
-
-
-
-/*
-
-
-
-        HashMap intToKey = new HashMap<Integer, String>();
-        In line1 = new In(synsets);
-        String readed1 = line1.readLine();
-        while (readed1 != null){
-            String[] splitList = readed1.split(",");
-            int intKey = Integer.parseInt(splitList[0]);
-            String word = splitList[1];
-            intToKey.put(intKey, word);
-            graph.createNodeKV(word, );
-            readed1 = line1.readLine();
-        }
-        //parses through the second file, adds integers as a key and LinkedList of integers as value e.g 5 : 6, 7
-        HashMap wordToWord = new HashMap<Integer, Integer>();
-        In line2 = new In(hyponyms);
-        String readed2 = line2.readLine();
-        while (readed2 != null){
-            String[] splitList = readed2.split(",");
-            int parent = Integer.parseInt(splitList[0]);
-            LinkedList<Integer> children = new LinkedList<>();
-            for (int i = 1; i <= splitList.length; i ++) {
-                children.addLast(Integer.valueOf(splitList[i]));
-
-
-            }
-            wordToWord.put(parent, children);//access the value of the int parent in built hashMap
-            graph.createNodeKV(parent, intToKey.get(parent));
-            graph.createNodeKV(children, ); //acess the value of the int children in built hashMap
-            graph.addEdge(parent, children);
-            readed2 = line2.readLine();
-            graph.createNodeKV(parent, (String) intToKey.get(parent));
-
-            graph.addEdge2(parent, children);
-        }*/
-
-
-
-
-    //create adj
-    //LinkedList<Integer> wn = new LinkedList<>();
-
-
-    //graph helper functions
 }
