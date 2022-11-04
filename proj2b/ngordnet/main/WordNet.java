@@ -55,6 +55,9 @@ public class WordNet {
     }
 
     public String getHyponyms(List<String> words){
+        if (words.isEmpty()){
+            return "[]";
+        }
         HashSet<String> allWords = new HashSet<>();
 
         allWords.addAll(graph.findAllChildren(words.get(0)));
