@@ -10,10 +10,12 @@ public class HyponymsHandler extends NgordnetQueryHandler {
 
     private WordNet wordN;
     private NGramMap nGrams;
-    public HyponymsHandler(WordNet worN, NGramMap nGram){
-        this.wordN =  worN;
+
+    public HyponymsHandler(WordNet worN, NGramMap nGram) {
+        this.wordN = worN;
         this.nGrams = nGram;
     }
+
     @Override
     public String handle(NgordnetQuery q) {
         List<String> words = q.words();

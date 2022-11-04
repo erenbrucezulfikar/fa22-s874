@@ -49,13 +49,13 @@ public class WordNet {
         }
     }
 
-    public WordNet(String synsets, String hyponyms, NGramMap map){
+    public WordNet(String synsets, String hyponyms, NGramMap map) {
         this(synsets, hyponyms);
         this.nGramMap = map;
     }
 
-    public String getHyponyms(List<String> words){
-        if (words.isEmpty()){
+    public String getHyponyms(List<String> words) {
+        if (words.isEmpty()) {
             return "[]";
         }
         HashSet<String> allWords = new HashSet<>();
@@ -63,7 +63,7 @@ public class WordNet {
         allWords.addAll(graph.findAllChildren(words.get(0)));
 
         HashSet<String> set;
-        for (int i = 1; i < words.size(); i++){
+        for (int i = 1; i < words.size(); i++) {
             set = new HashSet<>();
             set.addAll(graph.findAllChildren(words.get(i)));
             allWords.retainAll(set);
@@ -77,7 +77,7 @@ public class WordNet {
             return getHyponyms(words);
         }
         HashSet<String> allWords = new HashSet<>();
-        if (words.isEmpty()){
+        if (words.isEmpty()) {
             return "[]";
         }
         allWords.addAll(graph.findAllChildren(words.get(0)));
@@ -95,7 +95,7 @@ public class WordNet {
         //HashMap<String, Double> sortedWordMap = new HashMap<String, Double>();
 
         Double pop = 0.0;
-        for (String word: allWords) {
+        for (String word : allWords) {
             pop = wordPop(word, start, end);
             if (pop != 0.0) {
                 if (!popToWords.containsKey(pop)) {
@@ -113,7 +113,7 @@ public class WordNet {
         Collections.sort(list);
         ArrayList<String> sortedWords = new ArrayList<>();
         ArrayList<String> subset;
-        for (Double val: list){
+        for (Double val : list) {
             subset = popToWords.get(val);
             subset.sort(String::compareTo);
             Collections.reverse(subset);
@@ -124,7 +124,7 @@ public class WordNet {
 
 
         //ArrayList<String> wordsList = new ArrayList<>(sortedWordMap.keySet());
-        if (k >= sortedWords.size()){
+        if (k >= sortedWords.size()) {
             return formatList(sortedWords);
         }
 
@@ -136,7 +136,7 @@ public class WordNet {
     public Double wordPop(String word, Integer start, Integer end) {
         TimeSeries series = nGramMap.countHistory(word, start, end);
         Double popSum = Double.valueOf(0);
-        for(Integer year: series.keySet()){
+        for (Integer year : series.keySet()) {
             popSum += series.get(year);
         }
         return popSum;
@@ -145,20 +145,19 @@ public class WordNet {
     public List<String> historyOfWords(String wordfile, String countfile, int start, int end) {
         NGramMap ngram = new NGramMap(wordfile, countfile);
         TimeSeries n = ngram.countHistory(wordfile, start, end);
-            return new ArrayList<>();
+        return new ArrayList<>();
     }
 
 
-        //all words is all the words so far
-        //find the popularity per word in all words and sort all words based on that
-        //create a new set of k words with the k highest popularity
-        //then call formatList() on this new set.
+    //all words is all the words so far
+    //find the popularity per word in all words and sort all words based on that
+    //create a new set of k words with the k highest popularity
+    //then call formatList() on this new set.
 
 
     public String formatList(HashSet<String> wordSet) {
         ArrayList<String> wordList = new ArrayList<>(wordSet);
-        wordList.sort(String:: compareTo);
-
+        wordList.sort(String::compareTo);
 
 
         String words = "";
@@ -171,10 +170,10 @@ public class WordNet {
         }
 
 
-
-        return "[" + words +"]";
+        return "[" + words + "]";
 
     }
+
     public String formatList(List<String> wordSet) {
         ArrayList<String> wordList = new ArrayList<>(wordSet);
         wordList.sort(String::compareTo);
@@ -189,8 +188,7 @@ public class WordNet {
         }
 
 
-
-        return "[" + words +"]";
+        return "[" + words + "]";
 
     }
 
