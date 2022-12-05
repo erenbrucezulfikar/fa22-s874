@@ -97,15 +97,15 @@ public class Room {
         }
         return new Room(xp, yp, width, height);
     }
-    private void createRooms(TETile[][] tiles, TETile tile){
-        Room room = new Room(xp, yp, width, height);
-        for (int i = 0; i < 10; i++){
-            Room r = drawRoom(tiles, tile);
-            if (r.checkOverlap(room){
-                continue;
-            }
-        }
-    }
+//    private void createRooms(TETile[][] tiles, TETile tile){
+//        Room room = new Room(xp, yp, width, height);
+//        for (int i = 0; i < 10; i++){
+//            Room r = drawRoom(tiles, tile);
+//            if (r.checkOverlap(room){
+//                continue;
+//            }
+//        }
+//    }
 }
 
 
